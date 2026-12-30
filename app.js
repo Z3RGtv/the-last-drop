@@ -4,15 +4,24 @@ const node=(tag,text,cls='')=>{
   const e=document.createElement(tag);e.className=cls;e.textContent=text;return e;
 };
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-let board=null,live=null,rev=-1,selected=null,failed=false;
+let board=null,live=null,rev=-1,selected=null,failed=false,plan=Cup.format();
 const done=()=>board?.rounds.length||0;
-const current=()=>Math.min(6,Math.floor(done()/3));
+const current=()=>Math.min(plan.final,Math.floor(done()/3));
 const pick=()=>selected??current();
 const nGames=g=>Math.min(3,Math.max(0,done()-g*3));
 const go=g=>{
   selected=g;by('search').value='';render();by('quadro').scrollIntoView();
 };
-Cup.groups.forEach((s,i)=>by('group').add(new Option(s,i)));
+function configure(){
+  const last=plan;
+  plan=Cup.format(board?.names.length);
+  if(plan.semi!==last.semi)selected=null;
+  by('group').replaceChildren(...plan.groups.map((s,i)=>new Option(s,i)));
+  for(const [id,n,spots] of [['upper',plan.upper.length,plan.direct],['lower',plan.lower.length,plan.retry]]){
+    const text=by(id).nextElementSibling;
+    text.replaceChildren('Top '+spots+' de cada grupo ',node('strong','→ '+(n*spots)+' na semifinal'));
+  }
+}
 by('group').onchange=e=>go(+e.target.value);
 by('search').oninput=standings;
 by('now').onclick=()=>go(null);
@@ -24,21 +33,21 @@ for(let start=1;start<=41;){
   start=end+1;
 }
 function render(){
-  const g=current(),total=done(),winner=total===21?Cup.rank(board,6)[0].name:'';
+  const g=current(),total=done(),winner=total===plan.total?Cup.rank(board,plan.final)[0].name:'';
   by('winner').textContent=winner?'Vencedor · '+winner:'1.º lugar ganha o prémio';
   const status=by('status');
   status.className=failed?'off':live?'hot':'';
   const stale=rev>0&&Date.now()-rev>90000;
   status.textContent=failed?'Sem ligação · a tentar novamente':winner?'Vencedor · '+winner:!board?'A aguardar os grupos':
-    (live?(stale?'Sem atualização recente':'Em direto'):'A seguir')+' · '+Cup.groups[g]+' · Partida '+(total%3+1)+'/3';
+    (live?(stale?'Sem atualização recente':'Em direto'):'A seguir')+' · '+plan.groups[g]+' · Partida '+(total%3+1)+'/3';
   if(stale&&live)status.className='off';
-  by('format').textContent=(board?board.names.length+' jogadores · ':'')+'21 partidas · 3 por grupo';
-  for(const [id,list] of [['upper',[0,1,2]],['lower',[3,4]],['semi',[5]],['final',[6]]]){
+  by('format').textContent=(board?board.names.length+' personagens · ':'')+plan.total+' partidas · 3 por grupo';
+  for(const [id,list] of [['upper',plan.upper],['lower',plan.lower],['semi',[plan.semi]],['final',[plan.final]]]){
     by(id).replaceChildren(...list.map(i=>{
       const btn=node('button','');
       const count=board?.groups[i]?.length;
-      const label=i<5?Cup.groups[i]:(i===5?100:50)+' jogadores';
-      btn.append(node('b',label),node('span',i===g&&live&&!stale&&!failed?'Em direto':nGames(i)===3?'Concluído':(count&&i<5?count+' · ':'')+nGames(i)+'/3 jogos'));
+      const label=i<plan.semi?plan.groups[i]:(i===plan.semi?100:50)+' personagens';
+      btn.append(node('b',label),node('span',i===g&&live&&!stale&&!failed?'Em direto':nGames(i)===3?'Concluído':(count&&i<plan.semi?count+' · ':'')+nGames(i)+'/3 jogos'));
       btn.setAttribute('aria-pressed',String(i===pick()));btn.onclick=()=>go(i);
       return btn;
     }));
@@ -49,14 +58,14 @@ function render(){
 function standings(){
   const g=pick(),q=fold(by('search').value.trim()),body=by('rows');
   const hits=[];
-  for(const i of q?[6,5,4,3,2,1,0]:[g]){
+  for(const i of q?[...plan.groups.keys()].reverse():[g]){
     const scores=Cup.rank(board,i,live);
     scores.forEach((row,index)=>{
       if(!q||fold(row.name).includes(q))hits.push({row,rank:index+1,i});
     });
   }
-  by('heading').textContent=q?'Resultados em todas as fases':Cup.groups[g];
-  by('hint').textContent=q?hits.length+' registos':(g===6?'Vence quem somar mais pontos':'Apuramento · Top '+Cup.cut(g));
+  by('heading').textContent=q?'Resultados em todas as fases':plan.groups[g];
+  by('hint').textContent=q?hits.length+' registos':(g===plan.final?'Vence quem somar mais pontos':'Apuramento · Top '+plan.cut(g));
   by('empty').replaceChildren();
   if(!hits.length){
     const waiting=by('empty');
@@ -64,17 +73,17 @@ function standings(){
       node('span',!board?'Os nomes e os pontos aparecem aqui quando o torneio começar.':q?'Experimenta outra parte do nome.':'A lista aparece assim que terminar a fase anterior.'));
   }
   body.replaceChildren(...hits.map(({row:r,rank,i})=>{
-    const counted=nGames(i)>0||(live&&i===current()),passes=rank<=Cup.cut(i)&&counted;
-    const tr=node('tr','',passes?'pass'+(rank===Cup.cut(i)&&!q?' cut':''):'');
+    const counted=nGames(i)>0||(live&&i===current()),passes=rank<=plan.cut(i)&&counted;
+    const tr=node('tr','',passes?'pass'+(rank===plan.cut(i)&&!q?' cut':''):'');
     const name=node('td',r.name,r.alive?'alive':'');
-    if(i===current()&&done()<21){
+    if(i===current()&&done()<plan.total){
       const link=node('a',!live?'Aguardar partida':r.alive?'▶ Assistir':'Ver resultado','watch');
       link.href='assistir.html?j='+r.id+'&r='+done();
       link.setAttribute('aria-label',link.textContent+' · '+r.name);
       name.append(link);
     }
-    const state=nGames(i)!==3?'':passes?i===6?'Vencedor':i===5?'Grande Final':'Semifinal':i<3?'Repescagem':i<6?'Eliminado':'Finalista';
-    const sub=[q?Cup.groups[i]:'',state].filter(Boolean).join(' · ');
+    const state=nGames(i)!==3?'':passes?i===plan.final?'Vencedor':i===plan.semi?'Grande Final':'Semifinal':i<plan.upper.length?'Repescagem':i<plan.final?'Eliminado':'Finalista';
+    const sub=[q?plan.groups[i]:'',state].filter(Boolean).join(' · ');
     if(sub)name.append(node('small',sub));
     const breakdown=[0,1,2].map(j=>r.scores[j]??'–');
     if(counted)name.append(node('small',breakdown.map((x,j)=>'J'+(j+1)+' · '+x).join('   '),'mobileScores'));
@@ -96,11 +105,11 @@ async function refresh(){
     let snap=await read(rev<0);
     if(snap&&!('board' in snap)&&snap.finished!==(board?done():-1))snap=await read(true);
     if(snap){
-      if('board' in snap)board=snap.board;
+      if('board' in snap){board=snap.board;configure()}
       live=snap.live;rev=snap.rev;
     }
     if(snap||failed||live){failed=false;render()}
   }catch{failed=true;render()}
-  setTimeout(refresh,document.hidden?25000:done()===21?90000:live?4500:12000);
+  setTimeout(refresh,document.hidden?25000:done()===plan.total?90000:live?4500:12000);
 }
-render();refresh();
+configure();render();refresh();

@@ -2,7 +2,9 @@
 
 [Classificação pública](https://z3rgtv.github.io/the-last-drop/)
 
-Três jogos por grupo. Os 20 primeiros de A, B e C passam à semifinal. Os restantes voltam a jogar em D e E, com 20 vagas por grupo. Os 100 semifinalistas disputam 50 lugares na Grande Final. Ganha quem somar mais pontos nas três partidas da Grande Final.
+Três jogos por grupo. Com 305 a 310 personagens, os 16 primeiros de cada grupo de A a D passam à semifinal. Os restantes voltam a jogar em E, F e G, com 12 vagas por grupo. Os 100 semifinalistas disputam 50 lugares na Grande Final. Ganha quem somar mais pontos nas três partidas da Grande Final. O número de grupos e as vagas ajustam-se ao total de personagens.
+
+Quem tem duas entradas aparece com os sufixos `_1` e `_2`. As duas personagens começam em grupos diferentes e têm classificações independentes. Podem encontrar-se a partir da repescagem.
 
 O site mostra os pontos de posição já garantidos durante cada partida e consulta a classificação automaticamente. A administração e a lista de inscritos ficam fora deste repositório.
 

@@ -1,7 +1,26 @@
 'use strict';
 const Cup = (() => {
-  const groups=['Grupo A','Grupo B','Grupo C','Grupo D','Grupo E','Semifinal','Grande Final'];
-  const cut=g=>g===6?1:g===5?50:20;
+  // [maximum roster, opening groups, direct places each, repechage groups, places each].
+  // Each format gives exactly 100 semifinalists without comparing groups of different sizes.
+  const formats=[
+    [260,3,20,2,20],
+    [364,4,16,3,12],
+    [400,4,15,4,10],
+    [460,5,12,4,10],
+    [500,5,12,5,8],
+    [560,6,10,5,8],
+    [670,7,10,6,5]
+  ];
+  const min=200,max=formats.at(-1)[0];
+  function format(size=305){
+    if(!Number.isInteger(size)||size<min||size>max)throw Error('Indica entre '+min+' e '+max+' personagens.');
+    const [,u,direct,l,retry]=formats.find(row=>size<=row[0]);
+    const range=(n,start=0)=>Array.from({length:n},(_,i)=>start+i);
+    const upper=range(u),lower=range(l,u),semi=u+l,final=semi+1;
+    const groups=[...range(semi).map(i=>'Grupo '+String.fromCharCode(65+i)),'Semifinal','Grande Final'];
+    const cut=g=>g<u?direct:g<semi?retry:g===semi?50:1;
+    return {upper,lower,semi,final,groups,cut,total:groups.length*3,direct,retry};
+  }
   const points=p=>!p||p>40?0:p<=5?13-p:9-Math.ceil(p/5);
   const sum=a=>a.reduce((x,y)=>x+y,0);
   function rank(board,g,live=null){
@@ -19,6 +38,6 @@ const Cup = (() => {
     });
     return rows.sort((a,b)=>b.pts-a.pts||b.wins-a.wins||b.kills-a.kills||a.best-b.best||a.last-b.last||a.name.localeCompare(b.name,'pt'));
   }
-  return {groups,cut,points,rank};
+  return {min,max,format,points,rank};
 })();
 if(typeof module!=='undefined')module.exports=Cup;

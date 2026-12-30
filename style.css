@@ -33,7 +33,9 @@ h2{font:32px var(--headline);text-transform:uppercase;letter-spacing:.4px}
 .stage h3{font:21px var(--headline);text-transform:uppercase}
 small,.drop{font:14px Barlow,Arial,sans-serif}
 .stage p{font-size:15px;color:var(--soft)}.stage strong{color:var(--accent);font-weight:500;overflow-wrap:anywhere}
-.teams{display:flex;gap:8px}
+.teams{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.stage .teams button{flex:1 1 77px;margin:0}
+#format{text-align:right}
 .stage button{border:1px solid #354969;background:#192e4e;flex:1;display:grid;gap:3px;border-radius:6px;margin:10px 0;width:100%;padding:9px 3px;text-align:center}
 .stage button b{font-weight:600}.stage button span{font-size:13px;color:var(--soft)}
 .stage button[aria-pressed=true],.stage button:hover{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,#102139)}
