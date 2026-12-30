@@ -14,20 +14,24 @@ const go=g=>{
 };
 function configure(){
   const last=plan;
-  plan=Cup.format(board?.names.length);
+  plan=Cup.forBoard(board);
   if(plan.semi!==last.semi)selected=null;
   by('group').replaceChildren(...plan.groups.map((s,i)=>new Option(s,i)));
   for(const [id,n,spots] of [['upper',plan.upper.length,plan.direct],['lower',plan.lower.length,plan.retry]]){
     const text=by(id).nextElementSibling;
-    text.replaceChildren('Top '+spots+' de cada grupo ',node('strong','→ '+(n*spots)+' na semifinal'));
+    const extra=id==='upper'?plan.extra:0;
+    text.replaceChildren('Top '+spots+' de cada grupo '+(extra?'+ melhor 22.º ':''),node('strong','→ '+(n*spots+extra)+' na semifinal'));
   }
+  by('extraTie').hidden=!plan.extra;
+  by('extraName').hidden=board?.extraId==null;
+  by('extraName').textContent=board?.extraId==null?'':'Vaga extra · '+board.names[board.extraId];
 }
 by('group').onchange=e=>go(+e.target.value);
 by('search').oninput=standings;
 by('now').onclick=()=>go(null);
 by('watchMine').onclick=()=>{go(null);by('search').focus({preventScroll:true})};
 for(let start=1;start<=41;){
-  const end=start<=5?start:start===41?100:start+4;
+  const end=start<=5?start:start===41?102:start+4;
   const row=node('div',(start===end?start:start+'–'+end)+'.º');
   row.append(node('b',Cup.points(start)));by('legend').append(row);
   start=end+1;
@@ -65,7 +69,7 @@ function standings(){
     });
   }
   by('heading').textContent=q?'Resultados em todas as fases':plan.groups[g];
-  by('hint').textContent=q?hits.length+' registos':(g===plan.final?'Vence quem somar mais pontos':'Apuramento · Top '+plan.cut(g));
+  by('hint').textContent=q?hits.length+' registos':(g===plan.final?'Vence quem somar mais pontos':'Apuramento · Top '+plan.cut(g)+(plan.extra&&g<plan.upper.length?' + melhor 22.º':''));
   by('empty').replaceChildren();
   if(!hits.length){
     const waiting=by('empty');
@@ -73,8 +77,10 @@ function standings(){
       node('span',!board?'Os nomes e os pontos aparecem aqui quando o torneio começar.':q?'Experimenta outra parte do nome.':'A lista aparece assim que terminar a fase anterior.'));
   }
   body.replaceChildren(...hits.map(({row:r,rank,i})=>{
-    const counted=nGames(i)>0||(live&&i===current()),passes=rank<=plan.cut(i)&&counted;
-    const tr=node('tr','',passes?'pass'+(rank===plan.cut(i)&&!q?' cut':''):'');
+    const contender=plan.extra&&i<plan.upper.length&&rank===plan.direct+1;
+    const extra=contender&&r.id===board.extraId;
+    const counted=nGames(i)>0||(live&&i===current()),passes=(rank<=plan.cut(i)||extra)&&counted;
+    const tr=node('tr','',passes?'pass'+(rank===plan.cut(i)&&!q&&!extra?' cut':''):'');
     const name=node('td',r.name,r.alive?'alive':'');
     if(i===current()&&done()<plan.total){
       const link=node('a',!live?'Aguardar partida':r.alive?'▶ Assistir':'Ver resultado','watch');
@@ -82,7 +88,7 @@ function standings(){
       link.setAttribute('aria-label',link.textContent+' · '+r.name);
       name.append(link);
     }
-    const state=nGames(i)!==3?'':passes?i===plan.final?'Vencedor':i===plan.semi?'Grande Final':'Semifinal':i<plan.upper.length?'Repescagem':i<plan.final?'Eliminado':'Finalista';
+    const state=nGames(i)!==3?'':extra?'Semifinal · melhor 22.º':contender&&board.extraId==null?'A disputar a vaga extra':passes?i===plan.final?'Vencedor':i===plan.semi?'Grande Final':'Semifinal':i<plan.upper.length?'Repescagem':i<plan.final?'Eliminado':'Finalista';
     const sub=[q?plan.groups[i]:'',state].filter(Boolean).join(' · ');
     if(sub)name.append(node('small',sub));
     const breakdown=[0,1,2].map(j=>r.scores[j]??'–');

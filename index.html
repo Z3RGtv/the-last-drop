@@ -6,7 +6,7 @@
 <meta name="description" content="Acompanha os grupos, as 21 partidas e a classificação do giveaway The Last Drop.">
 <meta name="theme-color" content="#071226">
 <link rel="icon" href="z3rg.png"><link rel="stylesheet" href="style.css">
-<script defer src="config.js"></script><script defer src="rules.js"></script><script defer src="app.js"></script>
+<script defer src="config.js"></script><script defer src="rules.js?v=102"></script><script defer src="app.js?v=102"></script>
 </head>
 <body>
 <header><div class="wrap top">
@@ -21,11 +21,11 @@
 </div></div>
 <main class="wrap">
 <section id="grupos">
-<div class="title"><h2>Brackets</h2><span id="format">27 partidas · 3 por grupo</span></div>
+<div class="title"><h2>Brackets</h2><span id="format">24 partidas · 3 por grupo</span></div>
 <div class="tree">
 <div class="branch">
 <section class="stage"><h3>Qualificação <small>Upper bracket</small></h3>
-<div id="upper" class="teams"></div><p>Top 16 de cada grupo <strong>→ 64 na semifinal</strong></p></section>
+<div id="upper" class="teams"></div><p>Top 21 de cada grupo + melhor 22.º <strong>→ 64 na semifinal</strong></p><p id="extraName" hidden></p></section>
 <div class="drop">Restantes ↓</div>
 <section class="stage lower"><h3>Repescagem <small>Lower bracket</small></h3>
 <div id="lower" class="teams"></div><p>Top 12 de cada grupo <strong>→ 36 na semifinal</strong></p></section>
@@ -53,6 +53,7 @@
 <div class="panel scoring"><div class="kill">1 kill = 1 ponto</div>
 <div class="scorelist" id="legend"></div>
 <p>Soma os pontos de posição e as kills das 3 partidas. Cada fase começa do zero.</p>
+<details id="extraTie"><summary>Quem passa em 22.º?</summary>Comparamos os pontos de quem terminou em 22.º lugar nos grupos A, B e C. O melhor passa à semifinal. Aplicam-se os desempates habituais. Se o empate persistir, a vaga é sorteada entre os empatados.</details>
 <details><summary>Como se desfaz um empate?</summary>Mais vitórias, mais kills, melhor posição individual e, por fim, melhor posição na última partida.</details></div>
 </aside>
 </div>

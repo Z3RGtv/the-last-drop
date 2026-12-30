@@ -1906,7 +1906,7 @@ function canopy(col){
 const nullParent=new T.Group();
 const suitMaterial=flat.clone();
 Object.assign(suitMaterial,{stencilWrite:true,stencilRef:1,stencilZPass:T.ReplaceStencilOp});
-const skins=Array.from({length:100},(_,id)=>castColors(id));
+const skins=Array.from({length:102},(_,id)=>castColors(id));
 
 // Outfits share indexed meshes. A palette changes their skin, hair and fabric
 // colours without copying the geometry for every contestant.
@@ -3951,10 +3951,12 @@ function makeIsland(){
 makeIsland();
 // The simulation only needs a trunk or a wall radius. For a close track,
 // also test the rendered branches, eaves and ledges along the lens path.
-function nearbyScenery(origin,dead,t){
+function nearbyScenery(origin,dead,t,target=origin){
  const props=[],ray=new T.Raycaster();
+ const dx=target.x-origin.x,dz=target.z-origin.z,len2=dx*dx+dz*dz;
  for(const o of Arena.objects){
-  if((origin.x-o.x)**2+(origin.z-o.z)**2>(o.r+8)**2)continue;
+  const u=len2?clamp(((o.x-origin.x)*dx+(o.z-origin.z)*dz)/len2):0;
+  if((origin.x+dx*u-o.x)**2+(origin.z+dz*u-o.z)**2>(o.r+8)**2)continue;
   const age=clamp(t-dead[o.id],0,.82);
   if(age>=.82)continue;
   const geo=geos.get([o.type,o.biome,+(o.variant>.49),o.model].join('/'));
@@ -5728,7 +5730,7 @@ const Watch3D=(()=>{
     if(flight<15&&live.flight)AirCoach.fly(flight,Departure.heading);else AirCoach.clear();
     const [x,z,r,step,total,moving,closed,final,drifting,remaining,progress,nx,nz,nr]=a.zone;
     const zone={x:mix(x,b.zone[0],k),z:mix(z,b.zone[1],k),r:mix(r,b.zone[2],k),step,total,moving,closed,final,drifting,remaining,progress,next:{x:nx,z:nz,r:nr}};
-    const bots=Array.from({length:100},(_,id)=>({id,hp:0}));
+    const bots=Array.from({length:skins.length},(_,id)=>({id,hp:0}));
     for(const [id,name] of live.labels){
       if(!pool[id])pool[id]=addActor(id,name);
       pool[id].name=name;

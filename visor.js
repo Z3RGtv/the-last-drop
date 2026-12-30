@@ -35,7 +35,7 @@
   function scene(){
     if(loading)return;loading=true;
     const script=document.createElement('script');
-    script.src='campo.js';
+    script.src='campo.js?v=102';
     script.onerror=failure;
     script.onload=async()=>{
       try{await Watch3D.ready;stage=Watch3D;requestAnimationFrame(paint)}
@@ -118,7 +118,7 @@
     const [snap]=await get(connection.url+'&select=board,finished');
     const b=snap?.board;
     if(!b){sheet('A aguardar os grupos','A classificação estará disponível quando o torneio começar.','THE LAST DROP');return false}
-    const plan=Cup.format(b.names.length);
+    const plan=Cup.forBoard(b);
     label=plan.groups[group]+' · Partida '+(game%3+1)+'/3';
     const idx=game<plan.total&&game<=snap.finished?(b.groups[group]?.indexOf(pid)??-1):-1;
     if(idx<0){sheet('Jogador indisponível','Escolhe um participante na tabela da fase atual.');finished=true;return false}
