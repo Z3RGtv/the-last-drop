@@ -106,7 +106,11 @@ async function read(full){
   if(!response.ok)throw Error('Conexão indisponível');
   return (await response.json())[0];
 }
+let refreshTimer,refreshing=false;
 async function refresh(){
+  if(refreshing)return;
+  refreshing=true;
+  clearTimeout(refreshTimer);
   try{
     let snap=await read(rev<0);
     if(snap&&!('board' in snap)&&snap.finished!==(board?done():-1))snap=await read(true);
@@ -114,8 +118,10 @@ async function refresh(){
       if('board' in snap){board=snap.board;configure()}
       live=snap.live;rev=snap.rev;
     }
-    if(snap||failed||live){failed=false;render()}
+    if(snap||failed||(live&&Date.now()-rev>90000)){failed=false;render()}
   }catch{failed=true;render()}
-  setTimeout(refresh,document.hidden?25000:done()===plan.total?90000:live?4500:12000);
+  refreshing=false;
+  refreshTimer=setTimeout(refresh,document.hidden?25000:done()===plan.total?90000:failed?6000:live?2000:board?4000:12000);
 }
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 configure();render();refresh();
