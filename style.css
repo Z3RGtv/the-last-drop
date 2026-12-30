@@ -60,7 +60,7 @@ td:nth-child(2){max-width:160px}td:last-child{color:var(--sun);font-weight:bold}
 td small{display:block;font-size:12px}
 tr.pass td:first-child{border-left:3px solid var(--aqua);color:var(--aqua)}
 tr.cut td{border-bottom:2px dashed var(--aqua)}
-.alive:before{content:'● ';color:var(--aqua);font-size:11px}
+.alive .playerName:before{content:'● ';color:var(--aqua);font-size:11px}
 .watch{display:block;width:fit-content;padding:6px 10px;background:#1a3352;color:#c7dbef;border-radius:6px;margin-top:5px;font-size:14px}
 .alive .watch{background:#15414c;color:var(--aqua)}
 .watch:hover,.watch:focus-visible{background:var(--sun);color:#071124}
@@ -74,6 +74,44 @@ tr.cut td{border-bottom:2px dashed var(--aqua)}
 .scorelist b{color:var(--sun)}
 .scoring p,details{margin:8px 17px 18px;font-size:15px;color:var(--soft)}summary{color:white}
 footer{padding:24px 0;border-top:1px solid var(--line);font-size:13px}
+#testBanner{position:sticky;top:0;z-index:5;background:#ffb84e;color:#071124;text-align:center;padding:9px 16px}
+#testBanner:not([hidden])~main :is(section,aside){scroll-margin-top:94px}
+#testBanner strong{font:16px var(--headline);letter-spacing:.6px;margin-right:10px}
+#favoritos{margin-bottom:32px}
+#favoritos .title{margin-bottom:9px}
+#favTitle{display:flex;align-items:center;gap:10px}
+#favCount:not(:empty){font:18px var(--headline);color:var(--sun)}
+#findFav,#myFavs{color:var(--sun);padding:9px 0}
+#myFavs:not([hidden]){display:inline-block;margin:-10px 0 7px}
+#favHint{color:var(--soft)}#favNotice{color:#ffb84e}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.favorite{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;align-items:center;gap:3px 8px;min-width:0;padding:12px 16px;background:linear-gradient(115deg,#182c4b,var(--panel));border:1px solid #354969;border-radius:12px;box-shadow:inset 3px 0 var(--sun)}
+.favName{display:flex;align-items:center;gap:6px;overflow-wrap:anywhere;font-size:19px;line-height:1.2}
+.favName .star{margin-left:-7px}
+.favGroup{justify-self:start;color:#c3d9fb;font-size:15px;text-align:left}
+.favGroup:hover{text-decoration:underline}
+.favStats{grid-column:2;grid-row:1/3;display:flex;gap:8px;align-items:center;justify-content:end;font:20px var(--headline)}
+.favStats span{color:var(--sun)}
+.favState{grid-column:1;grid-row:3;align-self:center}
+.favorite .watch{grid-column:2;grid-row:3;justify-self:end;text-align:center;padding:9px 11px;font-weight:bold}
+.favorite.onAir{box-shadow:inset 3px 0 var(--aqua)}
+.onAir .favState{color:var(--aqua)}
+.onAir .watch{background:var(--aqua);color:#071124}.onAir .watch:hover{background:white}
+.star{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;color:#96aed1;vertical-align:middle}
+.star:before{content:'☆';font:24px/1 Arial,sans-serif}
+.star[aria-pressed=true]:before{content:'★';color:var(--sun)}
+.star:hover{background:#ffda2514}
+td:nth-child(2){position:relative;padding-left:44px}
+td .star{position:absolute;left:2px;top:50%;transform:translateY(-50%)}
+th:nth-child(2){padding-left:44px}
+@media(max-width:500px){
+  #favoritos{margin-bottom:24px}.favorite{padding:10px 12px}.favName{font-size:17px}
+  .favStats{font-size:17px}.favGroup,.favState{font-size:14px}
+  #testBanner strong{display:block;margin:0}#testBanner{font-size:14px}
+  #findFav{font-size:14px}#favTitle{gap:5px}
+  th:nth-child(2),td:nth-child(2){width:56%;padding-left:36px}
+  td .star{left:0}
+}
 @media(max-width:900px){
 .tree{grid-template-columns:1.45fr 28px 1fr 28px 1fr}
 .stage{padding:12px}.stage h3{font-size:19px}.stage p{font-size:14px}
@@ -82,7 +120,7 @@ footer{padding:24px 0;border-top:1px solid var(--line);font-size:13px}
 }
 @media(max-width:760px){
 .top{height:auto;flex-direction:column;padding:15px 0 12px;gap:16px}
-nav{font-size:15px;gap:21px}.hero .wrap{padding:35px 0 28px}
+nav{font-size:clamp(13px,3.8vw,15px);gap:clamp(9px,3vw,21px);flex-wrap:wrap;justify-content:center}.hero .wrap{padding:35px 0 28px}
 .hero{background-position:66% center}
 h1{font-size:clamp(49px,11vw,72px);max-width:5em}
 .tree,.grid{grid-template-columns:1fr}

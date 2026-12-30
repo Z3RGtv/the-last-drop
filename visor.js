@@ -1,6 +1,11 @@
 'use strict';
 (()=>{
   const el=id=>document.getElementById(id);
+  const testWatch=document.createElement('div');
+  testWatch.id='testWatch';testWatch.textContent='TESTE ONLINE';testWatch.hidden=true;
+  document.body.append(testWatch);
+  const identity=b=>JSON.stringify([b?.test===true,b?.draw??null,b?.session??null]);
+  let drawKey=null,expired=false,monitor;
   const params=new URLSearchParams(location.search);
   const game=Number(params.get('r')),pid=Number(params.get('j')),group=Math.floor(game/3);
   let label='The Last Drop';
@@ -13,6 +18,7 @@
     el('followKiller').hidden=true;
   }
   function showResult(place,kills,meta={}){
+    if(expired)return;
     finished=true;
     stage?.pause(true);
     const points=kills+Cup.points(place);
@@ -91,6 +97,7 @@
     return new Response(stream).json();
   }
   function receive(packet){
+    if(expired)return;
     if(packet.game!==game||packet.pid!==pid||packet.v!==1)return;
     if(packet.run!==run){
       run=packet.run;queue=[];cursor=null;events=[];result=null;
@@ -114,10 +121,32 @@
     if(!started)sheet(name,'A preparar a câmara individual…');
     scene();
   }
+  function resetView(){
+    expired=finished=true;clearInterval(monitor);stage?.pause(true);
+    testWatch.hidden=true;name='';document.title='Assistir • The Last Drop';
+    el('watching').textContent='';el('notice').hidden=true;
+    sheet('Transmissão encerrada','Volta à classificação para escolher a partida atual.','THE LAST DROP');
+  }
+  async function checkDraw(){
+    if(document.hidden||expired)return;
+    try{
+      const [snap]=await get(connection.url+'&select=finished,test:board->test,draw:board->draw,session:board->>session');
+      if(snap&&(snap.finished===-1||identity(snap.board??snap)!==drawKey))resetView();
+    }catch{/* The live feed reports connection issues. */}
+  }
   async function scoreboard(){
     const [snap]=await get(connection.url+'&select=board,finished');
     const b=snap?.board;
+    if(expired)return false;
+    if(drawKey!==null&&(!b||snap.finished===-1||drawKey!==identity(b))){resetView();return false}
     if(!b){sheet('A aguardar os grupos','A classificação estará disponível quando o torneio começar.','THE LAST DROP');return false}
+    if(drawKey===null){
+      drawKey=identity(b);testWatch.hidden=b.test!==true;
+      if(b.test===true){
+        monitor=setInterval(checkDraw,4000);
+        document.addEventListener('visibilitychange',checkDraw);
+      }
+    }
     const plan=Cup.forBoard(b);
     label=plan.groups[group]+' · Partida '+(game%3+1)+'/3';
     const idx=game<plan.total&&game<=snap.finished?(b.groups[group]?.indexOf(pid)??-1):-1;

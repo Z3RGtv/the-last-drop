@@ -29,7 +29,103 @@ function configure(){
 by('group').onchange=e=>go(+e.target.value);
 by('search').oninput=standings;
 by('now').onclick=()=>go(null);
-by('watchMine').onclick=()=>{go(null);by('search').focus({preventScroll:true})};
+by('watchMine').onclick=by('findFav').onclick=e=>{
+  e.preventDefault();go(null);by('search').focus({preventScroll:true});
+};
+const favKey='the-last-drop.favoritos.v1';
+const nameKey=s=>s.trim().normalize('NFC').toLowerCase();
+function readFavs(){
+  try{
+    const stored=JSON.parse(localStorage.getItem(favKey)||'[]');
+    return new Map(stored.filter(n=>typeof n==='string'&&n.length<=34).map(n=>[nameKey(n),n]));
+  }catch{return new Map()}
+}
+let favorites=readFavs();
+function updateStars(){
+  for(const btn of document.querySelectorAll('#rows .star'))markStar(btn,btn.dataset.player);
+  showFavorites();
+}
+window.addEventListener('storage',e=>{
+  if(e.key===favKey||e.key===null){favorites=readFavs();updateStars()}
+});
+function markStar(btn,name){
+  const active=favorites.has(nameKey(name));
+  btn.setAttribute('aria-pressed',String(active));
+  btn.title=(active?'Retirar dos favoritos · ':'Adicionar aos favoritos · ')+name;
+  btn.setAttribute('aria-label',btn.title);
+}
+function star(name){
+  const btn=node('button','','star');
+  btn.dataset.player=name;markStar(btn,name);
+  btn.onclick=()=>{
+    const key=nameKey(name);
+    if(favorites.has(key))favorites.delete(key);else favorites.set(key,name);
+    try{
+      localStorage.setItem(favKey,JSON.stringify([...favorites.values()]));
+      by('favNotice').textContent='';
+    }catch{by('favNotice').textContent='O navegador bloqueou a gravação. Os favoritos ficam apenas nesta página.'}
+    updateStars();
+  };
+  return btn;
+}
+function watchLink(r){
+  const link=node('a',!live?'Aguardar partida':r.alive?'▶ Assistir':'Ver resultado','watch');
+  link.href='assistir.html?j='+r.id+'&r='+done();
+  link.setAttribute('aria-label',link.textContent+' · '+r.name);
+  return link;
+}
+function resultState(i,r,rank){
+  if(nGames(i)!==3)return '';
+  const contender=plan.extra&&i<plan.upper.length&&rank===plan.direct+1;
+  if(contender&&r.id===board.extraId)return 'Semifinal · melhor 22.º';
+  if(contender&&board.extraId==null)return 'A disputar a vaga extra';
+  if(rank<=plan.cut(i))return i===plan.final?'Vencedor':i===plan.semi?'Grande Final':'Semifinal';
+  return i<plan.upper.length?'Repescagem':i<plan.final?'Eliminado':'Finalista';
+}
+function showFavorites(){
+  const count=favorites.size;
+  by('favCount').textContent=count||'';
+  by('myFavs').hidden=!count;
+  by('myFavs').textContent='★ Ver favoritos ('+count+') ↑';
+  by('favHint').textContent=!count?'Marca a estrela junto ao nome para acompanhar aqui as tuas personagens.':
+    !board?'Os favoritos estão guardados neste navegador. A aguardar os grupos.':'';
+  const cards=by('cards');
+  if(!board||!count){cards.replaceChildren();return}
+  // Keep the latest assigned phase for each character, even before its first round.
+  const matches=new Map();
+  board.groups.forEach((ids,i)=>{
+    if(!ids?.some(id=>favorites.has(nameKey(board.names[id]))))return;
+    Cup.rank(board,i,live).forEach((r,j)=>{
+      const key=nameKey(r.name);
+      if(favorites.has(key))matches.set(key,{r,rank:j+1,i});
+    });
+  });
+  const items=[];
+  for(const [key,name] of favorites){
+    const hit=matches.get(key),card=node('article','','favorite');
+    const head=node('div','','favName');
+    head.append(star(hit?.r.name||name),node('b',hit?.r.name||name));
+    card.append(head);items.push(card);
+    if(!hit){card.append(node('small','Fora da lista atual'));continue}
+    const {r,rank,i}=hit;
+    const phase=i<plan.upper.length?'Qualificação':i<plan.semi?'Repescagem':'';
+    const group=node('button',(phase?phase+' · ':'')+plan.groups[i],'favGroup');
+    group.onclick=()=>go(i);
+    const currentGame=i===current()&&done()<plan.total;
+    const playing=currentGame&&live,stale=failed||Date.now()-rev>90000;
+    const stats=node('div','','favStats');
+    stats.append(node('b',r.scores.length?rank+'.º':'–'),node('span',r.pts+(r.pts===1?' pt':' pts')));
+    const state=resultState(i,r,rank);
+    let status=state||'A aguardar';
+    if(currentGame){
+      status=(playing?stale?'Sem sinal':r.alive?'Em direto':'Eliminado nesta partida':'A seguir')+' · '+(nGames(i)+1)+'/3';
+      if(!playing||!stale)card.append(watchLink(r));
+    }
+    if(playing&&!stale&&r.alive)card.classList.add('onAir');
+    card.append(group,stats,node('small',status,'favState'));
+  }
+  cards.replaceChildren(...items);
+}
 for(let start=1;start<=41;){
   const end=start<=5?start:start===41?102:start+4;
   const row=node('div',(start===end?start:start+'–'+end)+'.º');
@@ -38,6 +134,7 @@ for(let start=1;start<=41;){
 }
 function render(){
   const g=current(),total=done(),winner=total===plan.total?Cup.rank(board,plan.final)[0].name:'';
+  by('testBanner').hidden=board?.test!==true;
   by('winner').textContent=winner?'Vencedor · '+winner:'1.º lugar ganha o prémio';
   const status=by('status');
   status.className=failed?'off':live?'hot':'';
@@ -57,6 +154,7 @@ function render(){
     }));
   }
   by('group').value=pick();
+  showFavorites();
   standings();
 }
 function standings(){
@@ -81,14 +179,10 @@ function standings(){
     const extra=contender&&r.id===board.extraId;
     const counted=nGames(i)>0||(live&&i===current()),passes=(rank<=plan.cut(i)||extra)&&counted;
     const tr=node('tr','',passes?'pass'+(rank===plan.cut(i)&&!q&&!extra?' cut':''):'');
-    const name=node('td',r.name,r.alive?'alive':'');
-    if(i===current()&&done()<plan.total){
-      const link=node('a',!live?'Aguardar partida':r.alive?'▶ Assistir':'Ver resultado','watch');
-      link.href='assistir.html?j='+r.id+'&r='+done();
-      link.setAttribute('aria-label',link.textContent+' · '+r.name);
-      name.append(link);
-    }
-    const state=nGames(i)!==3?'':extra?'Semifinal · melhor 22.º':contender&&board.extraId==null?'A disputar a vaga extra':passes?i===plan.final?'Vencedor':i===plan.semi?'Grande Final':'Semifinal':i<plan.upper.length?'Repescagem':i<plan.final?'Eliminado':'Finalista';
+    const name=node('td','',r.alive?'alive':'');
+    name.append(star(r.name),node('span',r.name,'playerName'));
+    if(i===current()&&done()<plan.total)name.append(watchLink(r));
+    const state=resultState(i,r,rank);
     const sub=[q?plan.groups[i]:'',state].filter(Boolean).join(' · ');
     if(sub)name.append(node('small',sub));
     const breakdown=[0,1,2].map(j=>r.scores[j]??'–');
@@ -101,11 +195,14 @@ function standings(){
     (live&&(g===current()||q)?' · ● Em jogo · Pontos provisórios pela posição já garantida.':'');
 }
 async function read(full){
-  const url=connection.url+(full?'&select=rev,finished,board,live':'&select=rev,finished,live&rev=gt.'+rev);
+  // A reset may decrease the revision. A fresh draw may have the same round count.
+  const url=connection.url+(full?'&select=rev,finished,board,live':'&select=rev,finished,live,test:board->test,draw:board->draw,session:board->>session');
   const response=await fetch(url,{headers:{apikey:connection.apikey},cache:'no-store',signal:AbortSignal.timeout(9000)});
+  if(!full&&response.status===400)return read(true);
   if(!response.ok)throw Error('Conexão indisponível');
   return (await response.json())[0];
 }
+const identity=b=>JSON.stringify([b?.test===true,b?.draw??null,b?.session??null]);
 let refreshTimer,refreshing=false;
 async function refresh(){
   if(refreshing)return;
@@ -113,15 +210,26 @@ async function refresh(){
   clearTimeout(refreshTimer);
   try{
     let snap=await read(rev<0);
-    if(snap&&!('board' in snap)&&snap.finished!==(board?done():-1))snap=await read(true);
+    if(snap&&!('board' in snap)){
+      if(snap.finished===-1)snap.board=null;
+      else if(!board||snap.finished!==done()||identity(snap)!==identity(board)||
+        (snap.rev!==rev&&(!snap.live||!live||(!board.session&&board.draw==null))))snap=await read(true);
+    }
+    if(snap&&snap.rev===rev&&snap.finished===(board?done():-1)&&identity(snap.board??snap)===identity(board))snap=null;
     if(snap){
-      if('board' in snap){board=snap.board;configure()}
-      live=snap.live;rev=snap.rev;
+      if('board' in snap){
+        const next=snap.finished===-1?null:snap.board;
+        if(board&&(!next||identity(next)!==identity(board))){
+          selected=null;by('search').value='';
+        }
+        board=next;configure();
+      }
+      live=board?snap.live:null;rev=snap.rev;
     }
     if(snap||failed||(live&&Date.now()-rev>90000)){failed=false;render()}
   }catch{failed=true;render()}
   refreshing=false;
-  refreshTimer=setTimeout(refresh,document.hidden?25000:done()===plan.total?90000:failed?6000:live?2000:board?4000:12000);
+  refreshTimer=setTimeout(refresh,document.hidden?25000:failed?6000:live?2000:board?.test?3000:done()===plan.total?30000:board?4000:6000);
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 configure();render();refresh();

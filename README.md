@@ -8,6 +8,10 @@ Os restantes voltam a jogar em D, E e F, com 12 vagas por grupo. Os 100 semifina
 
 Quem tem duas entradas aparece com os sufixos `_1` e `_2`. As duas personagens começam em grupos diferentes e têm classificações independentes. Podem encontrar-se a partir da repescagem.
 
+Escolhe a estrela junto a cada nome na classificação. Os favoritos ficam guardados neste navegador. Podes marcar as duas personagens e seguir o grupo, o lugar, os pontos e a câmara de cada uma. Volta a tocar na estrela para retirar um favorito.
+
+Quando aparece **TESTE ONLINE**, os resultados são de ensaio. Ao terminar o teste, os resultados desaparecem. Os favoritos voltam a aparecer com as pontuações novas quando os mesmos nomes entram no torneio.
+
 O site mostra os pontos de posição já garantidos durante cada partida e consulta a classificação automaticamente. A administração e a lista de inscritos ficam fora deste repositório.
 
 ## Câmara individual

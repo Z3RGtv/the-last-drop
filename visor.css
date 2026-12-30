@@ -1,5 +1,7 @@
 body{background:#071124;touch-action:none;--edge:2.4vw;--top:max(12px,env(safe-area-inset-top))}
 [hidden]{display:none!important}
+#testWatch{position:fixed;top:calc(var(--top) + 52px);left:50%;transform:translateX(-50%);pointer-events:none;z-index:11;background:#ffb84e;color:#071124;font:13px Anton;padding:4px 10px;border-radius:4px;letter-spacing:.5px}
+.loading #testWatch{top:var(--top)}
 #world{pointer-events:auto;cursor:grab}#world:active{cursor:grabbing}
 #vignette,.brand,#demo,#feed,#rule,#position,#radarKey,#error{display:none!important}
 #bar,header{position:fixed;top:var(--top);z-index:6;display:flex;align-items:center}

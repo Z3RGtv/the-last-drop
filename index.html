@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Last Drop • Classificação | Z3RG × SteelSeries</title>
-<meta name="description" content="Acompanha os grupos, as 21 partidas e a classificação do giveaway The Last Drop.">
+<meta name="description" content="Guarda os teus jogadores favoritos e acompanha os grupos, as câmaras e a classificação em direto do giveaway The Last Drop.">
 <meta name="theme-color" content="#071226">
-<link rel="icon" href="z3rg.png"><link rel="stylesheet" href="style.css">
-<script defer src="config.js"></script><script defer src="rules.js?v=102"></script><script defer src="app.js?v=103"></script>
+<link rel="icon" href="z3rg.png"><link rel="stylesheet" href="style.css?v=104">
+<script defer src="config.js"></script><script defer src="rules.js?v=102"></script><script defer src="app.js?v=104"></script>
 </head>
 <body>
 <header><div class="wrap top">
 <div class="marks"><img src="z3rg.png" alt="">Z3RG <b>×</b><img src="steelseries.svg" alt="SteelSeries"></div>
-<nav><a href="#grupos">Brackets</a><a href="#quadro">Classificação</a><a href="#pontos">Pontuação</a></nav>
+<nav><a href="#favoritos">Favoritos</a><a href="#grupos">Brackets</a><a href="#quadro">Classificação</a><a href="#pontos">Pontuação</a></nav>
 </div></header>
+<div id="testBanner" hidden role="status"><strong>TESTE ONLINE</strong> Os resultados deste ensaio não contam para o sorteio.</div>
 <div class="hero"><div class="wrap">
 <div class="kicker">GIVEAWAY</div>
 <h1>THE LAST <span>DROP</span></h1>
@@ -20,6 +21,12 @@
 <a id="watchMine" href="#quadro">▶ Assistir à minha partida</a></div>
 </div></div>
 <main class="wrap">
+<section id="favoritos" aria-labelledby="favTitle">
+<div class="title"><h2 id="favTitle">Favoritos <span id="favCount"></span></h2><button id="findFav">+ Procurar jogador</button></div>
+<p id="favHint"></p>
+<div id="cards"></div>
+<p id="favNotice" role="status"></p>
+</section>
 <section id="grupos">
 <div class="title"><h2>Brackets</h2><span id="format">24 partidas · 3 por grupo</span></div>
 <div class="tree">
@@ -39,7 +46,8 @@
 <div class="grid">
 <section id="quadro">
 <div class="title"><h2>Classificação</h2><button id="now">Fase atual ↗</button></div>
-<p class="watchHelp">Procura o teu nome e abre a câmara na linha do jogador. Podes entrar antes do início ou a meio da partida.</p>
+<p class="watchHelp">Usa a estrela para guardar uma ou mais personagens neste navegador. Podes abrir a câmara antes do início ou a meio da partida.</p>
+<a id="myFavs" href="#favoritos" hidden></a>
 <div class="tools"><select id="group" aria-label="Grupo ou fase"></select>
 <input type="search" id="search" placeholder="Procurar jogador em todas as fases" aria-label="Procurar jogador em todas as fases" maxlength="40"></div>
 <div class="panel">
