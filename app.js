@@ -1,0 +1,98 @@
+'use strict';
+const by=id=>document.getElementById(id);
+const node=(tag,text,cls='')=>{
+  const e=document.createElement(tag);e.className=cls;e.textContent=text;return e;
+};
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let board=null,live=null,rev=-1,selected=null,failed=false;
+const done=()=>board?.rounds.length||0;
+const current=()=>Math.min(6,Math.floor(done()/3));
+const pick=()=>selected??current();
+const nGames=g=>Math.min(3,Math.max(0,done()-g*3));
+const go=g=>{
+  selected=g;by('search').value='';render();by('quadro').scrollIntoView();
+};
+Cup.groups.forEach((s,i)=>by('group').add(new Option(s,i)));
+by('group').onchange=e=>go(+e.target.value);
+by('search').oninput=standings;
+by('now').onclick=()=>go(null);
+for(let start=1;start<=41;){
+  const end=start<=5?start:start===41?100:start+4;
+  const row=node('div',(start===end?start:start+'–'+end)+'.º');
+  row.append(node('b',Cup.points(start)));by('legend').append(row);
+  start=end+1;
+}
+function render(){
+  const g=current(),total=done(),winner=total===21?Cup.rank(board,6)[0].name:'';
+  by('winner').textContent=winner?'Vencedor · '+winner:'1.º lugar ganha o prémio';
+  const status=by('status');
+  status.className=failed?'off':live?'hot':'';
+  const stale=rev>0&&Date.now()-rev>90000;
+  status.textContent=failed?'Sem ligação · a tentar novamente':winner?'Vencedor · '+winner:!board?'A aguardar os grupos':
+    (live?(stale?'Sem atualização recente':'Em direto'):'A seguir')+' · '+Cup.groups[g]+' · Partida '+(total%3+1)+'/3';
+  if(stale&&live)status.className='off';
+  by('format').textContent=(board?board.names.length+' jogadores · ':'')+'21 partidas · 3 por grupo';
+  for(const [id,list] of [['upper',[0,1,2]],['lower',[3,4]],['semi',[5]],['final',[6]]]){
+    by(id).replaceChildren(...list.map(i=>{
+      const btn=node('button','');
+      const count=board?.groups[i]?.length;
+      const label=i<5?Cup.groups[i]:(i===5?100:50)+' jogadores';
+      btn.append(node('b',label),node('span',i===g&&live&&!stale&&!failed?'Em direto':nGames(i)===3?'Concluído':(count&&i<5?count+' · ':'')+nGames(i)+'/3 jogos'));
+      btn.setAttribute('aria-pressed',String(i===pick()));btn.onclick=()=>go(i);
+      return btn;
+    }));
+  }
+  by('group').value=pick();
+  standings();
+}
+function standings(){
+  const g=pick(),q=fold(by('search').value.trim()),body=by('rows');
+  const hits=[];
+  for(const i of q?[6,5,4,3,2,1,0]:[g]){
+    const scores=Cup.rank(board,i,live);
+    scores.forEach((row,index)=>{
+      if(!q||fold(row.name).includes(q))hits.push({row,rank:index+1,i});
+    });
+  }
+  by('heading').textContent=q?'Resultados em todas as fases':Cup.groups[g];
+  by('hint').textContent=q?hits.length+' registos':(g===6?'Vence quem somar mais pontos':'Apuramento · Top '+Cup.cut(g));
+  by('empty').replaceChildren();
+  if(!hits.length){
+    const waiting=by('empty');
+    waiting.append(node('b',!board?'A aguardar os grupos':q?'Jogador não encontrado':'Ainda sem participantes'),
+      node('span',!board?'Os nomes e os pontos aparecem aqui quando o torneio começar.':q?'Experimenta outra parte do nome.':'A lista aparece assim que terminar a fase anterior.'));
+  }
+  body.replaceChildren(...hits.map(({row:r,rank,i})=>{
+    const counted=nGames(i)>0||(live&&i===current()),passes=rank<=Cup.cut(i)&&counted;
+    const tr=node('tr','',passes?'pass'+(rank===Cup.cut(i)&&!q?' cut':''):'');
+    const name=node('td',r.name,r.alive?'alive':'');
+    const state=nGames(i)!==3?'':passes?i===6?'Vencedor':i===5?'Grande Final':'Semifinal':i<3?'Repescagem':i<6?'Eliminado':'Finalista';
+    const sub=[q?Cup.groups[i]:'',state].filter(Boolean).join(' · ');
+    if(sub)name.append(node('small',sub));
+    const breakdown=[0,1,2].map(j=>r.scores[j]??'–');
+    name.title='Pontos por partida · '+breakdown.join(' / ');
+    tr.append(node('td',counted?rank:'–'),name,...breakdown.map(x=>node('td',x,'game')),node('td',r.kills),node('td',r.pts));
+    return tr;
+  }));
+  by('sync').textContent=(!board?'Atualização automática':('Última atualização às '+new Date(rev).toLocaleTimeString('pt-PT')))+
+    (live?' · ● Em jogo · Pontos provisórios pela posição já garantida.':'');
+}
+async function read(full){
+  const url=connection.url+(full?'&select=rev,finished,board,live':'&select=rev,finished,live&rev=gt.'+rev);
+  const response=await fetch(url,{headers:{apikey:connection.apikey},cache:'no-store',signal:AbortSignal.timeout(9000)});
+  if(!response.ok)throw Error('Conexão indisponível');
+  return (await response.json())[0];
+}
+async function refresh(){
+  try{
+    let snap=await read(rev<0);
+    if(snap&&!('board' in snap)&&snap.finished!==(board?done():-1))snap=await read(true);
+    if(snap){
+      if('board' in snap)board=snap.board;
+      live=snap.live;rev=snap.rev;
+    }
+    if(snap||failed||live){failed=false;render()}
+  }catch{failed=true;render()}
+  setTimeout(refresh,document.hidden?25000:done()===21?90000:live?4500:12000);
+}
+render();refresh();
