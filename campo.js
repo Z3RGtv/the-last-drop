@@ -2138,7 +2138,7 @@ class RigMesh{
  }
 }
 // Cache by pattern, not by player. At most 20 heads, 15 upper outfits and
-// 15 lower outfits per LOD supply all 100 combinations without copies.
+// 15 lower outfits per LOD supply all 102 combinations without copies.
 const wardrobeCache=new Map();
 function wardrobe(skin,near){
  const {style,band,top,bottom,look}=skin;
@@ -2256,7 +2256,7 @@ function updateRigDetail(focused=outlineTarget){
 
 
 // The joints are reconstructed from the capture time, so scrubbing a replay gives the
-// same pose. Share the temporary vectors between pilots, including the 100-player drop.
+// same pose. Share the temporary vectors between pilots, including the 102-player drop.
 const jointAxis=vec(),jointBend=vec(),jointDown=vec(0,-1),jointGoal=vec(),shadowAxis=vec(0,0,1);
 const gunEuler=new T.Euler(),gunOrientation=new T.Quaternion();
 function bendPair(upper,lower,goal,len,x,y,z){
@@ -5564,7 +5564,19 @@ function actions(p,t){
 
 ;
 let renderTime=0;
+const lookTarget=vec();
+// Exterior camera. Only a continuous shot shares a route and momentum.
+const rig={
+ velocity:vec(),gaze:vec(),route:null,openSince:0,obscured:0,turn:0,
+ obstacle:null,side:0,until:0,wide:null,opponent:-1
+};
 function cameraAt(position,aim,fov,blend=1,guard=true,subjects=[aim],duel=false){
+ const following=guard&&cameraReady&&blend<1;
+ if(!following){
+  rig.route=rig.obstacle=null;rig.turn=rig.obscured=0;
+  rig.velocity.set(0,0,0);rig.gaze.set(0,0,0)
+ }
+ const dt=following?Math.min(.25,-Math.log1p(-blend)/5.2):0;
  // Keep all scenery intact. Test the line from the subject to the lens instead.
  const clearLens=q=>{
   if(duel){
@@ -5576,36 +5588,153 @@ function cameraAt(position,aim,fov,blend=1,guard=true,subjects=[aim],duel=false)
  };
  if(guard){
   position.y=Math.max(position.y,Arena.ground(position.x,position.z)+1.4);
-  if(!clearLens(position)){
-   const dx=position.x-aim.x,dz=position.z-aim.z;
+  const dx=position.x-aim.x,dz=position.z-aim.z;
+  const orbit=(a,h,r=1)=>vec(aim.x+(dx*cos(a)-dz*sin(a))*r,
+   h===null?aim.y+.48:mix(aim.y,position.y+h,r),aim.z+(dx*sin(a)+dz*cos(a))*r);
+  const open=clearLens(position);
+  if(!open)rig.openSince=renderTime;
+  // Keep the escape angle relative to the moving subject. A single
+  // glimpse through a canopy isn't enough to reverse the move.
+  // The lens can still be aimed halfway between two players during a
+  // reload, even after the second visibility check has been dropped.
+  const solo=subjects.length===1&&!clip&&aim.distanceTo(subjects[0])<3;
+  const route=solo||!rig.route?.r?rig.route:null;
+  const held=route&&renderTime-rig.openSince<.55?orbit(route.a,route.h,route.r):null;
+  const desired=held||position;
+  const blocked=held?!clearLens(held):!open;
+  rig.obscured=blocked?rig.obscured+dt:0;
+  const grace=blocked&&following&&rig.obscured<.1&&Arena.clear(subjects[0],desired,0,0,false,sim.dead,renderTime);
+  if(held&&(!blocked||grace))position.copy(held);
+  else if(!open&&!grace){
    let best=Infinity,chosen;
-   for(let h of [0,4.2,10.6,...(subjects.length>1?[aim.y+.48-position.y]:[])])for(let a of [0,.45,-.45,.95,-.95,1.52,-1.52,2.38,-2.38,3.14]){
-    const q=vec(aim.x+dx*cos(a)-dz*sin(a),position.y+h,aim.z+dx*sin(a)+dz*cos(a));
-    const cost=Math.abs(h)+Math.abs(a)*4+(cameraReady?q.distanceTo(cam.position)*.7:0);
-    if(cost<best&&clearLens(q)){best=cost;chosen=q}
+   rig.route=null;rig.obscured=0;
+   // Under a canopy, a short dolly towards the player often avoids an
+   // entire orbit through the branches. Preserve space for a second actor.
+   if(solo){
+    const radius=Math.hypot(dx,dz);
+    for(const r of [.8,.6,.43]){
+     if(radius*r<4.2)break;
+     const q=orbit(0,0,r);
+     if(clearLens(q)){
+      best=radius*(1-r)*.45+(cameraReady?q.distanceTo(cam.position)*.7:0);
+      chosen=q;rig.route={a:0,h:0,r};break
+     }
+    }
+   }
+   for(const h of subjects.length>1?[0,4.2,10.6,null]:[0,4.2,10.6])for(const a of [0,.45,-.45,.95,-.95,1.52,-1.52,2.38,-2.38,3.14]){
+    if(!a&&h===0)continue;
+    const q=orbit(a,h);
+    const cost=Math.abs(q.y-position.y)+Math.abs(a)*4+(cameraReady?q.distanceTo(cam.position)*.7:0);
+    if(cost<best&&clearLens(q)){best=cost;chosen=q;rig.route={a,h}}
    }
    if(chosen)position.copy(chosen);
    else if(!Arena.clear(subjects[0],position,0,0,true,sim.dead,renderTime)){
     const near=subjects[0].clone().lerp(position,.36);near.y+=2.6;
     if(Arena.clear(subjects[0],near,0,0,true,sim.dead,renderTime))position.copy(near)
    }
-  }
+  }else rig.route=null
  }
  if(!cameraReady)blend=1;
  const candidate=cam.position.clone().lerp(position,blend);
- if(guard&&!clearLens(candidate)&&clearLens(position)){
-  // The interpolation itself can cross a trunk even when both endpoints
-  // are clear. Settle at the first clear point along that same movement.
-  for(const f of [.26,.54,.79,1]){
-   const step=candidate.clone().lerp(position,f);
-   if(clearLens(step)){candidate.copy(step);break}
+ if(following){
+  // During a continuous shot the alternate viewpoint is a destination.
+  // Turn around the subject on large changes instead of crossing the
+  // focus point, which would briefly put the camera inside the action.
+  const from=cam.position.clone().sub(lookTarget),to=position.clone().sub(aim);
+  const yaw=Math.atan2(from.x,from.z);
+  let turn=Math.atan2(from.z*to.x-from.x*to.z,from.x*to.x+from.z*to.z);
+  if(Math.abs(turn)>2.7&&turn*rig.turn<0)turn+=2*pi*Math.sign(rig.turn);
+  rig.turn=turn;
+  const pace=blend,step=Math.min(8,from.length()*.6)*pace;
+  if(Math.abs(turn)>.45||candidate.distanceTo(cam.position)>step){
+   const r0=Math.hypot(from.x,from.z),r1=Math.hypot(to.x,to.z);
+   const travel=lookTarget.distanceTo(aim)+Math.hypot(r1-r0,to.y-from.y)+Math.max(r0,r1)*Math.abs(turn);
+   blend=Math.min(blend,step/Math.max(.01,travel),.45*blend/Math.max(.01,Math.abs(turn)));
+   const a=yaw+turn*blend,r=mix(r0,r1,blend);
+   candidate.copy(lookTarget).lerp(aim,blend).add(vec(sin(a)*r,mix(from.y,to.y,blend),cos(a)*r))
+   // A slow orbit must not slow down tracking a runner at close range.
+   const lag=lookTarget.distanceTo(aim);
+   if(lag>1&&subjects.length===1&&aim.distanceTo(subjects[0])<3){
+    const carry=Math.min((pace-blend)*smooth((lag-1)/2),.36*step/lag);
+    candidate.addScaledVector(aim.clone().sub(lookTarget),carry);
+    blend+=carry
+   }
   }
- }
+  // Keep the focus clear during the transition, not just at its end.
+  const [p,rival]=subjects,prev=cam.position;
+  const clear=q=>Arena.clear(p,q,0,0,false,sim.dead,renderTime);
+  const score=q=>!clear(q)?4:(!Arena.clear(p,q,0,0,true,sim.dead,renderTime)?2:0)+
+   (rival&&!Arena.clear(rival,q,0,0,false,sim.dead,renderTime)?1:0);
+  let cost=score(candidate);
+  if(cost&&step>0){
+   const side=vec(cos(yaw),0,-sin(yaw)),up=vec(0,1,0);
+   const offsets=[up,side,side.clone().negate(),p.clone().sub(prev).normalize()];
+   const base=candidate.clone(),q=vec();
+   search:for(const f of [.28,.6,1])for(const axis of offsets){
+    q.copy(base).lerp(prev,f).addScaledVector(axis,f*step);
+    const trial=score(q);
+    if(trial<cost){candidate.copy(q);cost=trial;if(!cost)break search}
+   }
+   if(cost>=2){
+    const obstacle=Arena.block(p,candidate,0,0,cost!==4,sim.dead,renderTime);
+    const tangent=vec(prev.z-p.z,0,p.x-prev.x).normalize();
+    if(obstacle!==rig.obstacle||renderTime>rig.until){
+     rig.side=obstacle.type==='earth'?1:Math.sign((p.x-obstacle.x)*tangent.x+(p.z-obstacle.z)*tangent.z)||1;
+     rig.obstacle=obstacle
+    }
+    rig.until=renderTime+.4;
+    const rising=obstacle.type==='earth'||obstacle.type==='rock'||obstacle.h<5;
+    const dodge=prev.clone().addScaledVector(rising?up:tangent.multiplyScalar(rig.side),step);
+    if(cost===4)candidate.lerp(dodge,.85);
+    else if(clear(dodge))candidate.lerp(dodge,.38)
+   }
+  }
+  // Ease both ends of the sight line together. Filter speeds, not
+  // displacements, so uneven frame times don't introduce a new wobble.
+  if(dt>0){
+   const damping=1-Math.exp(-dt*12);
+   const v=candidate.clone().sub(cam.position).divideScalar(dt);
+   const next=rig.velocity.clone().lerp(v,damping);
+   if(next.dot(rig.velocity)<0&&clear(prev))next.multiplyScalar(.24);
+   const eased=prev.clone().addScaledVector(next.clampLength(0,step/dt),dt);
+   if(cost!==4&&!Arena.clear(p,eased,0,0,true,sim.dead,renderTime)&&Arena.clear(p,prev,0,0,true,sim.dead,renderTime)){
+    // Brake at a canopy edge before the character disappears behind it.
+    const q=vec();
+    for(const f of [.8,.55,.3,0]){
+     q.copy(prev).lerp(eased,f);
+     if(Arena.clear(p,q,0,0,true,sim.dead,renderTime)){candidate.copy(q);break}
+    }
+   }else if(clear(eased)||!clear(candidate))candidate.copy(eased);
+   else if(!clear(prev)){
+    const raw=candidate.clone();
+    for(const f of [.2,.4,.6]){
+     candidate.copy(eased).lerp(raw,f);
+     if(clear(candidate))break
+    }
+   }else{
+    // Stay on the near side of the obstruction while momentum decays.
+    for(const f of [.75,.5,.25,0]){
+     const q=prev.clone().lerp(eased,f);
+     if(clear(q)){candidate.copy(q);break}
+    }
+   }
+   rig.velocity.copy(candidate).sub(cam.position).divideScalar(dt);
+   rig.gaze.lerp(aim.clone().sub(lookTarget).multiplyScalar(blend/dt),damping);
+   lookTarget.addScaledVector(rig.gaze,dt)
+  }
+ }else lookTarget.lerp(aim,blend);
  cam.position.copy(candidate);cam.position.y=Math.max(cam.position.y,Arena.ground(candidate.x,candidate.z)+.68);
- lookTarget.lerp(aim,blend);cam.lookAt(lookTarget);cameraReady=true;
+ // Attenuate small angular corrections without letting the framing drift
+ // more than two degrees from the intended axis on fast pans.
+ const lastAxis=following?cam.quaternion.clone():null;
+ cam.lookAt(lookTarget);
+ if(following){
+  const delta=lastAxis.angleTo(cam.quaternion);
+  cam.quaternion.slerp(lastAxis,Math.min(Math.exp(-dt*14),.035/Math.max(.0001,delta)))
+ }
+ cameraReady=true;
  cam.fov=mix(cam.fov,fov,blend);cam.updateProjectionMatrix();cam.updateMatrixWorld()
 }
-const lookTarget=vec();
 
 ;
 function effects(t,log){
@@ -5696,7 +5825,8 @@ const Watch3D=(()=>{
     const aim=aboard?AirCoach.body.position.clone():vec(p.x,p.y+(air?2.45:2.05-.43*p.crouch),p.z);
     const eye=aim.clone().add(vec(sin(a)*dist*cos(elevation),dist*((aboard?.33:air?.38:.31)+sin(elevation)),cos(a)*dist*cos(elevation)));
     if(!air){aim.y+=p.pitch*2.7;aim.x-=sin(dir)*1.95;aim.z-=cos(dir)*1.95}
-    cameraAt(eye,aim,air?59:54,1-Math.exp(-dt*(air?9:10)),!air,[vec(p.x,p.y+1.9,p.z)]);
+    // The ground camera recovers the frame time from the host's 5.2 tracking rate.
+    cameraAt(eye,aim,air?59:54,1-Math.exp(-dt*(air?9:5.2)),!air,[vec(p.x,p.y+1.9,p.z)]);
     AirCoach.veil();
   }
   function info(p,bots,z,t,live,num){

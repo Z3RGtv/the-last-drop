@@ -64,7 +64,7 @@ function createWatchFlash(){
   function scene(){
     if(loading)return;loading=true;
     const script=document.createElement('script');
-    script.src='campo.js?v=102';
+    script.src='campo.js?v=851';
     script.onerror=()=>failure('Falhou a transferência do cenário 3D. Atualiza a página para tentar novamente.');
     script.onload=async()=>{
       try{await Watch3D.ready;flash=createWatchFlash();stage=Watch3D;requestAnimationFrame(paint)}
