@@ -1,4 +1,27 @@
 'use strict';
+// The live shot renderer in campo.js uses the shared muzzle flash from the host.
+let flash;
+function createWatchFlash(){
+ const flare=mesh(stage,new T.PlaneGeometry(1,1),new T.ShaderMaterial({
+  depthWrite:false,transparent:true,blending:T.AdditiveBlending,
+  vertexShader:`varying vec2 p;
+  void main(){
+   p=uv*2.-1.;vec4 centre=modelViewMatrix*vec4(0.,0.,0.,1.);
+   centre.xy+=p*length(modelViewMatrix[0].xyz)*2.6;
+   gl_Position=projectionMatrix*centre;
+  }`,
+  fragmentShader:`varying vec2 p;
+  void main(){
+   float r=length(p),a=atan(p.y,p.x);
+   float spokes=pow(abs(cos(a*5.+.68*sin(a*7.))),16.);
+   float f=exp(-r*5.6)+spokes*exp(-r*3.1)+exp(-r*13.)*.8;
+   gl_FragColor=vec4(1.,.51+f*.23,.094+.24*f,f*(1.-smoothstep(.76,1.,r)));
+  }`
+ }));
+ flare.visible=false;
+ return flare
+}
+
 (()=>{
   const el=id=>document.getElementById(id);
   const testWatch=document.createElement('div');
@@ -33,19 +56,19 @@
     }
   }
   function warn(text){el('notice').hidden=!text;el('notice').textContent=text}
-  function failure(){
+  function failure(message){
     if(renderError||finished)return;
     renderError=true;stage?.pause(true);
-    sheet(name,'Não foi possível abrir o cenário 3D. Experimenta um navegador com WebGL 2 e aceleração gráfica. Podes acompanhar os pontos na classificação.');
+    sheet(name,message);
   }
   function scene(){
     if(loading)return;loading=true;
     const script=document.createElement('script');
     script.src='campo.js?v=102';
-    script.onerror=failure;
+    script.onerror=()=>failure('Falhou a transferência do cenário 3D. Atualiza a página para tentar novamente.');
     script.onload=async()=>{
-      try{await Watch3D.ready;stage=Watch3D;requestAnimationFrame(paint)}
-      catch(e){console.error(e);failure()}
+      try{await Watch3D.ready;flash=createWatchFlash();stage=Watch3D;requestAnimationFrame(paint)}
+      catch(e){console.error(e);failure('Não foi possível iniciar o cenário 3D. Verifica se o navegador suporta WebGL 2 e se a aceleração gráfica está ativa.')}
     };
     document.head.append(script);
   }
@@ -82,9 +105,10 @@
     }
     try{
       stage.pause(held||idle);
+      flash.visible=false;
       stage.paint(a,b,k,dt,events);
       document.body.dataset.time=a.time;
-    }catch(e){console.error(e);failure()}
+    }catch(e){console.error(e);failure('A câmara parou ao desenhar a partida. Atualiza a página para voltar ao direto.')}
   }
   async function get(url){
     const res=await fetch(url,{headers:{apikey:connection.apikey},cache:'no-store',signal:AbortSignal.timeout(6000)});
