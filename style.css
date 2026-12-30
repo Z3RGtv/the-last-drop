@@ -19,6 +19,10 @@ h1 span{color:var(--sun)}
 #status:before{content:'';flex:none;width:9px;height:9px;background:var(--sun);border-radius:50%}
 #status.hot:before{background:var(--aqua);box-shadow:0 0 12px var(--aqua)}
 #status.off:before{background:#ff744e}
+.watchActions{display:flex;flex-wrap:wrap;gap:10px}
+#watchMine{display:inline-flex;align-items:center;padding:11px 18px;background:var(--sun);color:#071124;border-radius:6px}
+#watchMine:hover{background:#ffed93}
+.watchHelp{color:var(--soft);margin:-4px 0 16px}
 section,aside{scroll-margin:16px;min-width:0}
 .title{margin-bottom:16px;min-height:44px}
 h2{font:32px var(--headline);text-transform:uppercase;letter-spacing:.4px}
@@ -55,6 +59,9 @@ td small{display:block;font-size:12px}
 tr.pass td:first-child{border-left:3px solid var(--aqua);color:var(--aqua)}
 tr.cut td{border-bottom:2px dashed var(--aqua)}
 .alive:before{content:'● ';color:var(--aqua);font-size:11px}
+.watch{display:block;width:fit-content;padding:6px 10px;background:#1a3352;color:#c7dbef;border-radius:6px;margin-top:5px;font-size:14px}
+.alive .watch{background:#15414c;color:var(--aqua)}
+.watch:hover,.watch:focus-visible{background:var(--sun);color:#071124}
 .mobileScores{display:none}
 #empty{text-align:center;padding:60px 16px;color:var(--soft)}#empty:empty{display:none}
 #empty b{display:block;color:white;font-size:20px;margin-bottom:8px}

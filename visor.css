@@ -1,0 +1,42 @@
+body{background:#071124;touch-action:none;--edge:2.4vw;--top:max(12px,env(safe-area-inset-top))}
+[hidden]{display:none!important}
+#world{pointer-events:auto;cursor:grab}#world:active{cursor:grabbing}
+#vignette,.brand,#demo,#feed,#rule,#position,#radarKey,#error{display:none!important}
+#bar,header{position:fixed;top:var(--top);z-index:6;display:flex;align-items:center}
+#bar{left:var(--edge);gap:8px}header{right:var(--edge);left:auto}
+#bar a,#bar button,#badge,#watching,#notice{background:#061633ed;color:white;border:1px solid #ffffff3b;border-radius:8px;display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 14px;font-size:15px;text-decoration:none}
+#bar button{font:24px/1 Arial;padding:6px 12px}
+#badge{color:#7dfade}
+#watching{position:fixed;bottom:2.5vh;left:50%;transform:translateX(-50%);pointer-events:none;max-width:44vw;text-align:center;overflow-wrap:anywhere}
+#notice{position:fixed;left:50%;top:24%;transform:translateX(-50%);background:#071636db;text-align:center;pointer-events:none}
+#live{font-size:clamp(10px,1vw,15px)}
+#alive,#phase{top:calc(var(--top) + 52px)}
+#phase{left:auto;right:var(--edge);transform:none}
+#focus,#radar{bottom:3vh}
+#focus{max-width:55vw}
+#focus h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#frags{position:static;display:block;margin-bottom:6px;color:#ffe746}
+#sheet{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:linear-gradient(110deg,#050e20f5,#06193888),url(ilha.jpg) center/cover;overflow:auto;touch-action:pan-y;padding:15px}
+.boxWatch{width:min(94vw,520px);border:1px solid #ffffff30;background:#071731ed;border-radius:20px;padding:clamp(22px,5vw,46px);box-shadow:0 24px 80px #02071d66}
+.marksWatch{display:flex;align-items:center;gap:8px;font:22px Anton}
+.marksWatch b{margin:0 6px;font:20px Arial;color:#8da2c6}.marksWatch img:first-child{width:34px}.marksWatch img:last-child{width:135px;filter:brightness(0) invert(1)}
+#tagWatch{color:#79eedc;margin:34px 0 8px;letter-spacing:1px;font-size:15px}
+#subjectWatch{font:clamp(28px,6vw,48px)/1.15 Anton;color:var(--sun);margin:0;transform:none;overflow-wrap:anywhere;text-shadow:none}
+#infoWatch{font:17px/1.5 Barlow;white-space:pre-line;overflow-wrap:anywhere;margin:16px 0 25px}
+#actionsWatch{display:grid;gap:10px}#actionsWatch a{display:block;color:white;text-decoration:none;text-align:center;background:#243d64;padding:14px 10px;border-radius:8px;overflow-wrap:anywhere}
+#actionsWatch #followKiller{background:var(--sun);color:#071124}
+.loading #live,.loading #bar,.loading header,.loading #watching{visibility:hidden}
+body.departing .tools{opacity:1}body.departing #watching{z-index:5}
+@media(max-width:850px){
+#bar a span{display:none}#bar a{font-size:25px;height:40px}
+#badge{font-size:12px;padding:5px 8px;max-width:33vw}#bar{gap:4px}
+#radar{width:min(33vw,140px)}
+#watching{bottom:27vh;font-size:12px;left:auto;right:var(--edge);transform:none;max-width:37vw;min-height:auto;padding:6px 8px}
+#phase>div{padding:.75em}#alive{padding:.6em}#phase small,#alive svg{display:none}
+#focus{padding:9px}
+}
+@media(orientation:landscape) and (max-height:550px){
+#radar{width:24vh}#focus{font-size:9px}#focus .kit,#focus .status{display:none}
+#watching{bottom:3vh;right:50%;transform:translateX(50%)}#alive,#phase{font-size:9px}
+#sheet{place-items:start center}.boxWatch{padding:16px}#tagWatch{margin-top:12px}#subjectWatch{font-size:29px}#infoWatch{margin:10px 0}
+}

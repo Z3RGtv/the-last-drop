@@ -1,0 +1,312 @@
+The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+THE LAST DROP   /   Materiais de superfície
+
+Poly Haven • Creative Commons Zero (CC0 1.0)
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+Mapas de cor difusa a 1K, convertidos para WebP para utilização offline.
+
+grass.webp  |  Grass Ground  |  Charlotte Baglioni
+https://polyhaven.com/a/grass_ground
+
+dirt.webp  |  Stony Dirt Path  |  eye-candy.xyz
+https://polyhaven.com/a/stony_dirt_path
+
+rock.webp  |  Rock Face 03  |  Dario Barresi, Rico Cilliers
+https://polyhaven.com/a/rock_face_03
+
+wood.webp  |  Wood Planks  |  Amal Kumar
+https://polyhaven.com/a/wood_planks
+
+brick.webp  |  Brick Wall 001  |  Rob Tuytel, Dimitrios Savva
+https://polyhaven.com/a/brick_wall_001
+
+bark.webp  |  Bark Brown 01  |  Rob Tuytel
+https://polyhaven.com/a/bark_brown_01
+
+sand.webp  |  Coast Sand 01  |  Rob Tuytel
+https://polyhaven.com/a/coast_sand_01
+
+snow.webp  |  Snow 01  |  Rob Tuytel
+https://polyhaven.com/a/snow_01
+
+leaves.webp  |  Forest Leaves 03  |  Rob Tuytel, Dimitrios Savva
+https://polyhaven.com/a/forest_leaves_03
+
+fabric.webp  |  Rough Linen  |  colormass, Rico Cilliers
+https://polyhaven.com/a/rough_linen
+
+metal.webp  |  Metal Plate  |  Rob Tuytel
+https://polyhaven.com/a/metal_plate
+
+
+
+The Last Drop | Efeitos sonoros | Freesound
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+Excertos editados, filtrados e combinados para o jogo. Fontes em MP3 HQ.
+
+issalcake — Glass Hits floor, breaks, shatters.wav
+https://freesound.org/people/issalcake/sounds/115916/
+SHA-256 53e2e759e6b41d864179177708a1e2f4b0098aafe522ac2c661c8111ac52c6cc
+
+felix.blume — Wind is blowing in the grass of a patagonian plain. Wind is blowing in the trees in background. (Tierra del fuego, Argentina).
+https://freesound.org/people/felix.blume/sounds/139337/
+SHA-256 b87e5ffebde5ad477e4b33b35ef964cda21946d712ae0a5dd027455e67e08aa9
+
+ecfike — Quiet Spring Woodland Ambience.wav
+https://freesound.org/people/ecfike/sounds/160893/
+SHA-256 14ee8a4518834a40e027395cab83e35d524ecbcc4f5c8c3df33888fef5c33346
+
+Julien_Matthey — JM_FX_Boom 01a.wav
+https://freesound.org/people/Julien_Matthey/sounds/201571/
+SHA-256 47f30f1047075ffe6355718fed13375581ad175d023b712ac3bb43da03b0aba8
+
+FenrirFangs — thunder rumble 1.wav
+https://freesound.org/people/FenrirFangs/sounds/234736/
+SHA-256 ea6d10969af443b6e3555f3efbf6eb6c6368331030c7f316a41028243556eaec
+
+rammbostein — Mosin Nagant Bolt (fast).wav
+https://freesound.org/people/rammbostein/sounds/267895/
+SHA-256 c55267c4c6b1713e3570b56e961d7f37904f46f02ef0813c24998f9bf829636d
+
+worthahep88 — Single Rock hit dirt 2.wav
+https://freesound.org/people/worthahep88/sounds/319229/
+SHA-256 3d82efcfd94ed58d98f845cb064110fbe0b791b7d9e91d96946d80fb7c25e97c
+
+dslrguide — Concrete Hit 2
+https://freesound.org/people/dslrguide/sounds/321478/
+SHA-256 f5f0b9ddb0c1135cb046e45ac0bc4fe01f670cc5bbeace800973b821f71893cd
+
+Jeffreys2 — Wind_Heulen_Wind howling_2.mp3
+https://freesound.org/people/Jeffreys2/sounds/327771/
+SHA-256 b9f681aa8c99212dd805b0ad3634a42454aaab288a5ef786099383a809237f51
+
+NicJonesAudio — Shell Casing 5.wav
+https://freesound.org/people/NicJonesAudio/sounds/347604/
+SHA-256 bc08b3ec00073acdff17c05f62f470263e2dbb39df977dae39b123b0378cae04
+
+newagesoup — PUNCH-BOXING-05-REVERB.wav
+https://freesound.org/people/newagesoup/sounds/348246/
+SHA-256 a6a9e3baf4e65d33ceb8ff41a3d05f7c14ccb6639c76be7dd99e3a34d1ea6d41
+
+georgisound — Drinking_Water.wav
+https://freesound.org/people/georgisound/sounds/369293/
+SHA-256 16c85b95ed28784be6ba45169d407ab45cc7ddc0aa1e462d1f18ef1b389fcc88
+
+johanwestling — gun_9mm_15m_in_front_m10.wav
+https://freesound.org/people/johanwestling/sounds/377789/
+SHA-256 4988858aa2ab7aa18c10ca3f350407df3666f8b6cb6711f65b7f271a80a077e2
+
+morganpurkis — Inserting Shell.wav
+https://freesound.org/people/morganpurkis/sounds/379976/
+SHA-256 4c78dd3db4e4b2a76d94cae5a8579ddc185e0247a345005d74752f28d0b3bf41
+
+Coral_Island_Studios — Rustling Field of Dried Grass.wav
+https://freesound.org/people/Coral_Island_Studios/sounds/387338/
+SHA-256 4115d7ea45f882a99735d2b0f77347a11edeb9a7f221843e0a29baa7b32fea26
+
+clif_creates — Hard Candy / Bone Crunch
+https://freesound.org/people/clif_creates/sounds/392883/
+SHA-256 310e75c293ecc20c02c2fb7d596bd23aa77d44f387da49a1f5fbd254555960f1
+
+LilMati — Shotgun, Ready 03.wav
+https://freesound.org/people/LilMati/sounds/394627/
+SHA-256 3c6ba9672766fc2f5382a86bc99fac60e88d459546819a96e395375e1b7c7807
+
+LilMati — Shotgun Shot 01.wav
+https://freesound.org/people/LilMati/sounds/405504/
+SHA-256 3277ea2bf79924574e734ea3b0c14c8cc04a8f2bf944c0aa6d449af83b814195
+
+_stubb — Gun handling_near_mono.wav
+https://freesound.org/people/_stubb/sounds/406226/
+SHA-256 ede6a98502e6a1d4ac395926bfca8d3c9eee7352057748c059b2b20d650ab6ef
+
+u1769092 — VisceralBulletImpacts.wav
+https://freesound.org/people/u1769092/sounds/423301/
+SHA-256 3bd83fa8dd802fd77aa1b827c2a32d666225a990b10cdba9f4b2d31590ed255e
+
+zazz.sound.design — Cloth Rustle 6.wav
+https://freesound.org/people/zazz.sound.design/sounds/435293/
+SHA-256 630a7ad440b7b4ba123b9ab939252fdd43049e9f4fff3dde2f9e60c07b0527c1
+
+Breviceps — Hot Bubbling Mud
+https://freesound.org/people/Breviceps/sounds/456806/
+SHA-256 03db59990594fa6a12ffa03593c2081f4b941975c25416f0f831c28893ac6c53
+
+florianreichelt — Strong Wind
+https://freesound.org/people/florianreichelt/sounds/459981/
+SHA-256 485c02cb37857134c0adc86a941f69b56f8d065f0f77958415c528e5b96260b9
+
+HootOwl — Gamewell Diaphone fire station horn
+https://freesound.org/people/HootOwl/sounds/464894/
+SHA-256 7ae8a633f9b0a06c42ff5968e36fa2e33b15516b5e1cb030f5aa591a15cf3103
+
+jackcursham — Heavy Rain & Wind.aif
+https://freesound.org/people/jackcursham/sounds/467326/
+SHA-256 85a1f9799e04b6982920acda5b42ea6758ef1fd1781e6ddf6f5543d5a73de79f
+
+775noise — Running on small gravel.mp3
+https://freesound.org/people/775noise/sounds/494567/
+SHA-256 a3852bc088c5b7e7401fd7d9fa33c423a466268739a0eb121abc227d4eb6ecde
+
+AugustSandberg — Pump Action Shotgun Reload
+https://freesound.org/people/AugustSandberg/sounds/508746/
+SHA-256 d43bccb4ad604f7c79bfa10b42b492a3fc8e8b9ed9c651bb70f7329c7e0e6e4d
+
+Fission9 — Hiking Boot Footsteps on Grass
+https://freesound.org/people/Fission9/sounds/521587/
+SHA-256 13657d6ebcce7616163ff2aae46c8f55bf337ea92e7ce8f1d710a5b2c4a96f36
+
+patchytherat — puddle footsteps.wav
+https://freesound.org/people/patchytherat/sounds/531566/
+SHA-256 bf157009b26752429577a8b9773dbfc5f17eee79e96529af349bef3500fbe718
+
+jakubp.jp — WATRSplsh_Stick Throw Into Water_Jaku5.wav
+https://freesound.org/people/jakubp.jp/sounds/554595/
+SHA-256 83eb342b2945ba1e1c06a423376164d7d8ceed24b0ef14fd756c49dffb305e7e
+
+Sheyvan — Wood impact Single Plank 3
+https://freesound.org/people/Sheyvan/sounds/569723/
+SHA-256 99f6d29b18d21bae1dff817391a151dd5ec3b347cdca2f2cb888dab32c43493c
+
+baconandbeans — Reload Pistol Slide.mp3
+https://freesound.org/people/baconandbeans/sounds/609668/
+SHA-256 3553cca05638dc10446d5937af1d88996a31cb5c5a98db438c1c0da5a1fe89aa
+
+Nox_Sound — Footsteps_Mountain_Boots_Snow_Walk_Mono.wav
+https://freesound.org/people/Nox_Sound/sounds/613849/
+SHA-256 bc81fc1271c972273cac52292c62554f3612772031a74afb9c55994bd5f24d68
+
+markdalderup — snapped wood
+https://freesound.org/people/markdalderup/sounds/624150/
+SHA-256 95ac47eb8b878e0110a738642e0807a6a6c125bba833e0da86da0d91f861a5a9
+
+SgtFlexxx — Gun Reload
+https://freesound.org/people/SgtFlexxx/sounds/647557/
+SHA-256 2b6ff2bf6f16a425cbd6605452fa8d70035f28c3d4b9d21202b82c35a675eb41
+
+Krizin — Crowd Cheer 5
+https://freesound.org/people/Krizin/sounds/651646/
+SHA-256 417e0bcc7d22a6e3c2906ad53df5b373fcd950920834950c1cfa586b16249e8d
+
+serøutōnin//deprivəd — AK-47 Assault Rifle being unloaded and reloaded
+https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/674742/
+SHA-256 d3608a1e6c00bcdfc5b7d3006fe19ce6bee9dc655f927b71def6f4dd67aa6964
+
+hyperix6 — Colt SMG - Firing, Handling
+https://freesound.org/people/hyperix6/sounds/676588/
+SHA-256 42ab5f39ed842805bdedacd46299b8448f7314a9a952db01b9cce021364075ce
+
+florianreichelt — quick woosh
+https://freesound.org/people/florianreichelt/sounds/683101/
+SHA-256 3319e044194b8185671ff8d3a2c9660d101fbae67ea31c2f6460e9cf6c1eac9d
+
+8bitmyketison — Water Gently Flowing Down A Small Brook.wav
+https://freesound.org/people/8bitmyketison/sounds/699755/
+SHA-256 d605ecc40553fd18a14a0126e21dcedda9714d56c2fa78407309d3861832e463
+
+IENBA — Fabric Flapping
+https://freesound.org/people/IENBA/sounds/701647/
+SHA-256 6c23355114c3d12d4c785acbfb10f7e5c854ddeb3bd28527a49289da6907a543
+
+NapierFreesound — Metal Gate Latch 02
+https://freesound.org/people/NapierFreesound/sounds/710871/
+SHA-256 f8f0d6d19293bde0feafaa2f27a50f73f4168fc658824a7fd0ac88e09c561679
+
+ghosttropic — Short Sand Beach: Waves 4
+https://freesound.org/people/ghosttropic/sounds/717147/
+SHA-256 594feb2c648374d5d26b9936a2ca45ea9c3a392ea2b952106d1131fec507f7f0
+
+TeemeisterYuLu — Grillen zirpen Wiese Niederhorn Schweiz
+https://freesound.org/people/TeemeisterYuLu/sounds/765039/
+SHA-256 b8404624b506a2b8ba79177c3b4a37abf6138dd1d2d8f32fb55eeec51b05342b
+
+BlondPanda — Small_Bullet_Very_Soft_Hit_07
+https://freesound.org/people/BlondPanda/sounds/778028/
+SHA-256 04e08bbca1b1bd3605b7705a58ea1c3cef592b5e4f99bc3f7db091ea9255dbf6
+
+qubodup — Water Bottle Gulp
+https://freesound.org/people/qubodup/sounds/792933/
+SHA-256 6d35ba6f2c7af4fb285473fe1b082bf57d7921cc140d793dc7c5de713306f688
+
+SecureSubset — Tape Bandages Rip
+https://freesound.org/people/SecureSubset/sounds/800275/
+SHA-256 b45782f946533b4b379788ae7f3fc2e66f2425bceb087759b5621e1c18acbf68
+
+qubodup — FPS Sniper Shot
+https://freesound.org/people/qubodup/sounds/816114/
+SHA-256 9923919c4934a3b18730fa027aac0b77eb91c5e70dcd3bf940f4a59ef8e8a028
+
+randbsoundbites — Opening & closing zipper on a bag (alternation version)
+https://freesound.org/people/randbsoundbites/sounds/829758/
+SHA-256 ed9c32b4485b0a12e660d30d4db10af703e942c3c207ac29c0bdc30c49d8fd7b
+
+loganzsound — Closeup Thunder Strike 01
+https://freesound.org/people/loganzsound/sounds/840628/
+SHA-256 3104c195a1c9b29533c724591d38dc279fb3765ad0711cf9cc0fff37fcad1547
+
+AardsReal — Basic Metal Clang Free
+https://freesound.org/people/AardsReal/sounds/842171/
+SHA-256 c1088cbea729cd5d1c5365997868ddeaa9d31927a8f98709504c8ebb90cf23e7
+
+AardsReal — 2 Bottle Open No Splash
+https://freesound.org/people/AardsReal/sounds/845129/
+SHA-256 6f7ac3ab6c6ee15e926e9ec6b042a81887f21b35d5ed0e0d2db4786304395c91
+
+kkenny101 — Gentle Ocean Waves Loop
+https://freesound.org/people/kkenny101/sounds/852826/
+SHA-256 68cd94cdf360945f187e59ce583e45f7cd24dbf70e1cefac30b02e23a36035ed
+
+mydearbernard0 — Crows
+https://freesound.org/people/mydearbernard0/sounds/854580/
+SHA-256 fd0609a44e2120d5c090bc132c5461a910dbca325749cd1315e1be94be749a0d
+
+qubodup — Real Bullet Flyby Sound
+https://freesound.org/people/qubodup/sounds/855248/
+SHA-256 46a7506c5b5c5429ea81235146957584924cc00641cbad206ffa5890d057d8b5
+
+qubodup — Sniper Shot in Field 3 (M2010 Enhanced Sniper Rifle ESR)
+https://freesound.org/people/qubodup/sounds/855608/
+SHA-256 0ff9d9b3e5a11307c95c598b09e50e6a0995e73ac0c28c19fb08b7d378cd9de0
+
+serøutōnin//deprivəd — An M16 Assault Rifle being shot once with crackly tail // one take
+https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/881733/
+SHA-256 a2d5ef0b9933d9a87969ba527c4cdf3ac0fa21f1c944e083ab8e7d3eb8691086
+
+SignatureSoundsOrg — Wood_Block_Percussion_Ui_Click_1
+https://freesound.org/people/SignatureSoundsOrg/sounds/882366/
+SHA-256 af38fcc2fd39886502c6b6c509df053aeef140675c8f89d441cbf2f7b3911ef0
+
+serøutōnin//deprivəd — An M16 Assault Rifle being shot once with crackly tail // one take
+https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/882374/
+SHA-256 459460f07b92afff0e108b247fbc74c30cb767be573adf065ae13c46bc9a1a6e
+
+serøutōnin//deprivəd — A SPAS 12 Shotgun being shot once // has metallic sort of action // one take
+https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/882375/
+SHA-256 db30a05ccc30563daeab4360b318055353b1038a5dfa6bdcdab5f14a0790f75d
+
+serøutōnin//deprivəd — A Generic 9mm Handgun being shot once // video-gamey esque sound effect
+https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/883069/
+SHA-256 b3608e51eb4d52756eea351d42d3bbf38e739c42bdc4d8248d1dd3f23ba8745e

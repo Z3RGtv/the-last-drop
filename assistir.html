@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Assistir • The Last Drop</title>
+<link rel="icon" href="z3rg.png">
+<link rel="stylesheet" href="campo.css">
+<link rel="stylesheet" href="visor.css">
+<script defer src="config.js"></script><script defer src="rules.js"></script><script defer src="visor.js"></script>
+</head>
+<body data-mode="play" class="loading">
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 3.8Q5 1 7.6 2.5L21 10.7q1.6 1.3 0 2.6L7.6 21.5Q5 23 5 20Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5"/></symbol>
+<symbol id="skip" viewBox="0 0 24 24"><path d="M3 4v16l12-8z" fill="currentColor"/><path d="M20 4v16" stroke-width="3"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8.6 8.6 0 1 1 1 7M3.5 4v7H10"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-1q0-6 7-6t7 6v1M16 4q6 3 0 6m2 4q4 1 4 6"/></symbol>
+<symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 12 3-4m3-3 2-2"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="storm" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7z" fill="currentColor"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="m2 11 10-9 10 9M5 10v11h5v-6h4v6h5V10"/></symbol>
+</defs></svg>
+<div id="world"></div><div id="vignette"></div><div id="labels"></div>
+<header>
+<div class="brand"><b>Z3RG</b><i>×</i><span>steelseries</span></div>
+<div class="tools"><span id="demo"><em></em> DEMO</span>
+<div class="sound-tool"><button class="round" id="sound" title="Silenciar som (M)" aria-label="Som"><svg><use href="#volume"/></svg></button>
+<div class="sound-level"><input id="sfx-volume" type="range" min="0" max="100" value="74" aria-label="Volume dos efeitos"></div></div>
+<button class="round" id="screen" title="Ecrã inteiro (F)" aria-label="Ecrã inteiro"><svg><use href="#full"/></svg></button></div>
+</header>
+<section id="live"><div id="chart" hidden><canvas width="1120" height="1120"></canvas><div><span>● Em jogo</span> <span>● Em destaque</span> <span>■ Drop</span></div></div>
+<div id="alive"><svg><use href="#users"/></svg><strong></strong><span>EM JOGO</span></div>
+<div id="phase"><div><svg><use href="#storm"/></svg><span></span><b></b></div><i></i></div>
+<div id="feed"></div><div id="rule"></div>
+<div id="focus"><div class="eyebrow"></div><h3></h3><span id="frags"></span><div class="health"><i></i><b id="hpText"></b></div><div class="shield"><i></i><b id="shText"></b></div><div id="bag" aria-label="Inventário"></div><div class="kit"></div><div class="status"></div><div id="progress"></div></div>
+<div id="position"></div><div id="radar"><canvas width="360" height="360"></canvas></div>
+<button hidden id="chartButton"></button></section><div hidden id="error"></div>
+<div id="bar"><a href="./#quadro" aria-label="Voltar à classificação">‹ <span>Classificação</span></a>
+<div id="badge">A ligar…</div><button id="resetCam" title="Recentrar câmara" aria-label="Recentrar câmara">◎</button></div>
+<div id="watching"></div>
+<div id="notice" role="status" hidden></div>
+<div id="sheet">
+<div class="boxWatch">
+<div class="marksWatch"><img alt="Z3RG" src="z3rg.png"> Z3RG <b>×</b> <img src="steelseries.svg" alt="SteelSeries"></div>
+<div id="tagWatch">THE LAST DROP</div>
+<h1 id="subjectWatch">A ligar à partida…</h1>
+<p id="infoWatch" role="status">A consultar os grupos.</p>
+<div id="actionsWatch"><a id="followKiller" hidden></a><a href="./#quadro">Voltar à classificação</a></div>
+</div></div>
+</body></html>

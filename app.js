@@ -16,6 +16,7 @@ Cup.groups.forEach((s,i)=>by('group').add(new Option(s,i)));
 by('group').onchange=e=>go(+e.target.value);
 by('search').oninput=standings;
 by('now').onclick=()=>go(null);
+by('watchMine').onclick=()=>{go(null);by('search').focus({preventScroll:true})};
 for(let start=1;start<=41;){
   const end=start<=5?start:start===41?100:start+4;
   const row=node('div',(start===end?start:start+'–'+end)+'.º');
@@ -66,6 +67,12 @@ function standings(){
     const counted=nGames(i)>0||(live&&i===current()),passes=rank<=Cup.cut(i)&&counted;
     const tr=node('tr','',passes?'pass'+(rank===Cup.cut(i)&&!q?' cut':''):'');
     const name=node('td',r.name,r.alive?'alive':'');
+    if(i===current()&&done()<21){
+      const link=node('a',!live?'Aguardar partida':r.alive?'▶ Assistir':'Ver resultado','watch');
+      link.href='assistir.html?j='+r.id+'&r='+done();
+      link.setAttribute('aria-label',link.textContent+' · '+r.name);
+      name.append(link);
+    }
     const state=nGames(i)!==3?'':passes?i===6?'Vencedor':i===5?'Grande Final':'Semifinal':i<3?'Repescagem':i<6?'Eliminado':'Finalista';
     const sub=[q?Cup.groups[i]:'',state].filter(Boolean).join(' · ');
     if(sub)name.append(node('small',sub));
