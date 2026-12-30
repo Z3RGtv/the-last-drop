@@ -55,6 +55,7 @@ td small{display:block;font-size:12px}
 tr.pass td:first-child{border-left:3px solid var(--aqua);color:var(--aqua)}
 tr.cut td{border-bottom:2px dashed var(--aqua)}
 .alive:before{content:'● ';color:var(--aqua);font-size:11px}
+.mobileScores{display:none}
 #empty{text-align:center;padding:60px 16px;color:var(--soft)}#empty:empty{display:none}
 #empty b{display:block;color:white;font-size:20px;margin-bottom:8px}
 .foot{margin-top:12px;font-size:14px}
@@ -80,6 +81,7 @@ h1{font-size:clamp(49px,11vw,72px);max-width:5em}
 .next button{padding:8px}.next button b{font-size:17px}
 .grid{margin:28px 0 35px}.title{margin-bottom:10px}
 h2{font-size:26px}.game{display:none}
+.mobileScores{display:block;white-space:pre-wrap;font-size:12px;margin-top:3px}
 th,td{padding:10px 5px}.title span{font-size:14px}
 #status{font-size:14px}.stage p{font-size:15px}
 }

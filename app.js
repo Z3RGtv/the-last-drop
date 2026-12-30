@@ -70,12 +70,13 @@ function standings(){
     const sub=[q?Cup.groups[i]:'',state].filter(Boolean).join(' · ');
     if(sub)name.append(node('small',sub));
     const breakdown=[0,1,2].map(j=>r.scores[j]??'–');
+    if(counted)name.append(node('small',breakdown.map((x,j)=>'J'+(j+1)+' · '+x).join('   '),'mobileScores'));
     name.title='Pontos por partida · '+breakdown.join(' / ');
     tr.append(node('td',counted?rank:'–'),name,...breakdown.map(x=>node('td',x,'game')),node('td',r.kills),node('td',r.pts));
     return tr;
   }));
   by('sync').textContent=(!board?'Atualização automática':('Última atualização às '+new Date(rev).toLocaleTimeString('pt-PT')))+
-    (live?' · ● Em jogo · Pontos provisórios pela posição já garantida.':'');
+    (live&&(g===current()||q)?' · ● Em jogo · Pontos provisórios pela posição já garantida.':'');
 }
 async function read(full){
   const url=connection.url+(full?'&select=rev,finished,board,live':'&select=rev,finished,live&rev=gt.'+rev);
