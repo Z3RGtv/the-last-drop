@@ -30,7 +30,7 @@ function createWatchFlash(){
   const identity=b=>JSON.stringify([b?.test===true,b?.draw??null,b?.session??null]);
   let drawKey=null,expired=false,monitor;
   const params=new URLSearchParams(location.search);
-  const game=Number(params.get('r')),pid=Number(params.get('j')),group=Math.floor(game/3);
+  const game=Number(params.get('r')),pid=Number(params.get('j'));
   let label='The Last Drop';
   const baseURL=connection.url.split('last_drop_placar')[0]+'last_drop_camera';
   let name='',seen=0,lastData=0,run='',queue=[],events=[],cursor=null,started=false,finished=false;
@@ -171,8 +171,8 @@ function createWatchFlash(){
         document.addEventListener('visibilitychange',checkDraw);
       }
     }
-    const plan=Cup.forBoard(b);
-    label=plan.groups[group]+' · Partida '+(game%3+1)+'/3';
+    const plan=Cup.forBoard(b),group=plan.groupAt(game);
+    label=plan.groups[group]+' · Partida '+plan.progress(game);
     const idx=game<plan.total&&game<=snap.finished?(b.groups[group]?.indexOf(pid)??-1):-1;
     if(idx<0){sheet('Jogador indisponível','Escolhe um participante na tabela da fase atual.');finished=true;return false}
     name=b.names[pid];document.title=name+' • The Last Drop';
@@ -205,7 +205,7 @@ function createWatchFlash(){
       wait=1900;
     }finally{if(!finished&&!renderError)setTimeout(poll,wait)}
   }
-  if(!params.has('j')||!params.has('r')||!Number.isInteger(game)||game<0||game>=Cup.format(Cup.max).total||!Number.isInteger(pid)||pid<0||pid>=Cup.max){
+  if(!params.has('j')||!params.has('r')||!Number.isInteger(game)||game<0||game>=Cup.format(Cup.max,true).total||!Number.isInteger(pid)||pid<0||pid>=Cup.max){
     sheet('Escolhe um jogador','Abre a câmara a partir da classificação.','THE LAST DROP');
   }else if(!window.DecompressionStream){sheet('Navegador incompatível','Atualiza o navegador para veres a transmissão.')}
   else poll();

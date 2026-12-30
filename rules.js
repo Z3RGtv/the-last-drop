@@ -13,23 +13,35 @@ const Cup = (() => {
     [670,7,10,6,5]
   ];
   const min=200,max=formats.at(-1)[0];
-  function format(size=305,legacy=false){
+  function format(size=305,legacy=false,lowerGames=legacy?3:2){
     if(!Number.isInteger(size)||size<min||size>max)throw Error('Indica entre '+min+' e '+max+' personagens.');
     const [,u,direct,l,retry,extra=0]=formats.find(row=>size<=row[0]&&!(legacy&&row[5]));
     const range=(n,start=0)=>Array.from({length:n},(_,i)=>start+i);
     const upper=range(u),lower=range(l,u),semi=u+l,final=semi+1;
     const groups=[...range(semi).map(i=>'Grupo '+String.fromCharCode(65+i)),'Semifinal','Grande Final'];
     const cut=g=>g<u?direct:g<semi?retry:g===semi?50:1;
-    return {upper,lower,semi,final,groups,cut,total:groups.length*3,direct,retry,extra};
+    const games=groups.map((_,g)=>g>=u&&g<semi?lowerGames:3);
+    const starts=[],schedule=[];
+    games.forEach((count,g)=>{
+      starts.push(schedule.length);
+      for(let j=0;j<count;j++)schedule.push(g);
+    });
+    const groupAt=n=>schedule[n]??final;
+    const progress=n=>(n-starts[groupAt(n)]+1)+'/'+games[groupAt(n)];
+    const retrySize=size-u*direct-extra;
+    const sizes=groups.map((_,g)=>g<u?Math.ceil((size-g)/u):g<semi?Math.ceil((retrySize-(g-u))/l):g===semi?100:50);
+    return {upper,lower,semi,final,groups,cut,total:schedule.length,direct,retry,extra,games,starts,groupAt,progress,sizes};
   }
-  const forBoard=board=>format(board?.names.length,!!board&&!board.formatVersion);
+  // Saved draws keep the schedule that was used to record their results.
+  const forBoard=board=>format(board?.names.length,!!board&&!board.formatVersion,board&&!(board.formatVersion>=3)?3:2);
   const compare=(a,b)=>b.pts-a.pts||b.wins-a.wins||b.kills-a.kills||a.best-b.best||a.last-b.last;
   const points=p=>!p||p>40?0:p<=5?13-p:9-Math.ceil(p/5);
   const sum=a=>a.reduce((x,y)=>x+y,0);
   function rank(board,g,live=null){
     if(!board?.groups[g])return [];
-    const games=board.rounds.slice(g*3,g*3+3);
-    const ongoing=!!live&&Math.floor(board.rounds.length/3)===g;
+    const plan=forBoard(board),start=plan.starts[g];
+    const games=board.rounds.slice(start,start+plan.games[g]);
+    const ongoing=!!live&&board.rounds.length<plan.total&&plan.groupAt(board.rounds.length)===g;
     if(ongoing)games.push(live);
     const rows=board.groups[g].map((id,i)=>{
       const r=games.map(game=>game[i]);

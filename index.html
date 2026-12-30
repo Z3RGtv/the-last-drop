@@ -6,7 +6,7 @@
 <meta name="description" content="Guarda os teus jogadores favoritos e acompanha os grupos, as câmaras e a classificação em direto do giveaway The Last Drop.">
 <meta name="theme-color" content="#071226">
 <link rel="icon" href="z3rg.png"><link rel="stylesheet" href="style.css?v=104">
-<script defer src="config.js"></script><script defer src="rules.js?v=102"></script><script defer src="app.js?v=104"></script>
+<script defer src="config.js"></script><script defer src="rules.js?v=107"></script><script defer src="app.js?v=107"></script>
 </head>
 <body>
 <header><div class="wrap top">
@@ -28,7 +28,7 @@
 <p id="favNotice" role="status"></p>
 </section>
 <section id="grupos">
-<div class="title"><h2>Brackets</h2><span id="format">24 partidas · 3 por grupo</span></div>
+<div class="title"><h2>Brackets</h2><span id="format">21 partidas</span></div>
 <div class="tree">
 <div class="branch">
 <section class="stage"><h3>Qualificação <small>Upper bracket</small></h3>
@@ -52,7 +52,7 @@
 <input type="search" id="search" placeholder="Procurar jogador em todas as fases" aria-label="Procurar jogador em todas as fases" maxlength="40"></div>
 <div class="panel">
 <div class="summary"><b id="heading"></b><span id="hint"></span></div>
-<table><thead><tr><th>#</th><th>Jogador</th><th class="game">J1</th><th class="game">J2</th><th class="game">J3</th><th>Kills</th><th>Pts</th></tr></thead><tbody id="rows"></tbody></table>
+<table><thead><tr><th>#</th><th>Jogador</th><th class="game">J1</th><th class="game">J2</th><th class="game" id="thirdGame">J3</th><th>Kills</th><th>Pts</th></tr></thead><tbody id="rows"></tbody></table>
 <div id="empty"></div>
 </div>
 <div class="foot" id="sync"></div>
@@ -60,7 +60,7 @@
 <aside id="pontos"><div class="title"><h2>Pontuação</h2></div>
 <div class="panel scoring"><div class="kill">1 kill = 1 ponto</div>
 <div class="scorelist" id="legend"></div>
-<p>Soma os pontos de posição e as kills das 3 partidas. Cada fase começa do zero.</p>
+<p>Somam-se os pontos de posição e as kills de cada partida. Os pontos recomeçam do zero em cada fase.</p>
 <details id="extraTie"><summary>Quem passa em 22.º?</summary>Comparamos os pontos de quem terminou em 22.º lugar nos grupos A, B e C. O melhor passa à semifinal. Aplicam-se os desempates habituais. Se o empate persistir, a vaga é sorteada entre os empatados.</details>
 <details><summary>Como se desfaz um empate?</summary>Mais vitórias, mais kills, melhor posição individual e, por fim, melhor posição na última partida.</details></div>
 </aside>

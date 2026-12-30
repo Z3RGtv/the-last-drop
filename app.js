@@ -6,9 +6,9 @@ const node=(tag,text,cls='')=>{
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 let board=null,live=null,rev=-1,selected=null,failed=false,plan=Cup.format();
 const done=()=>board?.rounds.length||0;
-const current=()=>Math.min(plan.final,Math.floor(done()/3));
+const current=()=>plan.groupAt(done());
 const pick=()=>selected??current();
-const nGames=g=>Math.min(3,Math.max(0,done()-g*3));
+const nGames=g=>Math.min(plan.games[g],Math.max(0,done()-plan.starts[g]));
 const go=g=>{
   selected=g;by('search').value='';render();by('quadro').scrollIntoView();
 };
@@ -20,7 +20,7 @@ function configure(){
   for(const [id,n,spots] of [['upper',plan.upper.length,plan.direct],['lower',plan.lower.length,plan.retry]]){
     const text=by(id).nextElementSibling;
     const extra=id==='upper'?plan.extra:0;
-    text.replaceChildren('Top '+spots+' de cada grupo '+(extra?'+ melhor 22.º ':''),node('strong','→ '+(n*spots+extra)+' na semifinal'));
+    text.replaceChildren(plan.games[plan[id][0]]+' jogos por grupo · Top '+spots+' '+(extra?'+ melhor 22.º ':''),node('strong','→ '+(n*spots+extra)+' na semifinal'));
   }
   by('extraTie').hidden=!plan.extra;
   by('extraName').hidden=board?.extraId==null;
@@ -75,7 +75,7 @@ function watchLink(r){
   return link;
 }
 function resultState(i,r,rank){
-  if(nGames(i)!==3)return '';
+  if(nGames(i)!==plan.games[i])return '';
   const contender=plan.extra&&i<plan.upper.length&&rank===plan.direct+1;
   if(contender&&r.id===board.extraId)return 'Semifinal · melhor 22.º';
   if(contender&&board.extraId==null)return 'A disputar a vaga extra';
@@ -118,7 +118,7 @@ function showFavorites(){
     const state=resultState(i,r,rank);
     let status=state||'A aguardar';
     if(currentGame){
-      status=(playing?stale?'Sem sinal':r.alive?'Em direto':'Eliminado nesta partida':'A seguir')+' · '+(nGames(i)+1)+'/3';
+      status=(playing?stale?'Sem sinal':r.alive?'Em direto':'Eliminado nesta partida':'A seguir')+' · '+plan.progress(done());
       if(!playing||!stale)card.append(watchLink(r));
     }
     if(playing&&!stale&&r.alive)card.classList.add('onAir');
@@ -140,15 +140,15 @@ function render(){
   status.className=failed?'off':live?'hot':'';
   const stale=rev>0&&Date.now()-rev>90000;
   status.textContent=failed?'Sem ligação · a tentar novamente':winner?'Vencedor · '+winner:!board?'A aguardar os grupos':
-    (live?(stale?'Sem atualização recente':'Em direto'):'A seguir')+' · '+plan.groups[g]+' · Partida '+(total%3+1)+'/3';
+    (live?(stale?'Sem atualização recente':'Em direto'):'A seguir')+' · '+plan.groups[g]+' · Partida '+plan.progress(total);
   if(stale&&live)status.className='off';
-  by('format').textContent=(board?board.names.length+' personagens · ':'')+plan.total+' partidas · 3 por grupo';
+  by('format').textContent=(board?board.names.length+' personagens · ':'')+plan.total+' partidas';
   for(const [id,list] of [['upper',plan.upper],['lower',plan.lower],['semi',[plan.semi]],['final',[plan.final]]]){
     by(id).replaceChildren(...list.map(i=>{
       const btn=node('button','');
-      const count=board?.groups[i]?.length;
+      const count=board?.groups[i]?.length??plan.sizes[i];
       const label=i<plan.semi?plan.groups[i]:(i===plan.semi?100:50)+' personagens';
-      btn.append(node('b',label),node('span',i===g&&live&&!stale&&!failed?'Em direto':nGames(i)===3?'Concluído':(count&&i<plan.semi?count+' · ':'')+nGames(i)+'/3 jogos'));
+      btn.append(node('b',label),node('span',(i<plan.semi?count+' · ':'')+(i===g&&live&&!stale&&!failed?'Em direto':nGames(i)===plan.games[i]?'Concluído':nGames(i)+'/'+plan.games[i]+' jogos')));
       btn.setAttribute('aria-pressed',String(i===pick()));btn.onclick=()=>go(i);
       return btn;
     }));
@@ -166,6 +166,8 @@ function standings(){
       if(!q||fold(row.name).includes(q))hits.push({row,rank:index+1,i});
     });
   }
+  const columns=q?Math.max(2,...hits.map(hit=>plan.games[hit.i])):plan.games[g];
+  by('thirdGame').hidden=columns<3;
   by('heading').textContent=q?'Resultados em todas as fases':plan.groups[g];
   by('hint').textContent=q?hits.length+' registos':(g===plan.final?'Vence quem somar mais pontos':'Apuramento · Top '+plan.cut(g)+(plan.extra&&g<plan.upper.length?' + melhor 22.º':''));
   by('empty').replaceChildren();
@@ -185,10 +187,10 @@ function standings(){
     const state=resultState(i,r,rank);
     const sub=[q?plan.groups[i]:'',state].filter(Boolean).join(' · ');
     if(sub)name.append(node('small',sub));
-    const breakdown=[0,1,2].map(j=>r.scores[j]??'–');
+    const breakdown=Array.from({length:plan.games[i]},(_,j)=>r.scores[j]??'–');
     if(counted)name.append(node('small',breakdown.map((x,j)=>'J'+(j+1)+' · '+x).join('   '),'mobileScores'));
     name.title='Pontos por partida · '+breakdown.join(' / ');
-    tr.append(node('td',counted?rank:'–'),name,...breakdown.map(x=>node('td',x,'game')),node('td',r.kills),node('td',r.pts));
+    tr.append(node('td',counted?rank:'–'),name,...Array.from({length:columns},(_,j)=>node('td',breakdown[j]??'','game')),node('td',r.kills),node('td',r.pts));
     return tr;
   }));
   by('sync').textContent=(!board?'Atualização automática':('Última atualização às '+new Date(rev).toLocaleTimeString('pt-PT')))+

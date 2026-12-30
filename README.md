@@ -2,9 +2,9 @@
 
 [Classificação pública](https://z3rgtv.github.io/the-last-drop/)
 
-Com 305 personagens, há 24 partidas. Os grupos A, B e C têm 102, 102 e 101 personagens. Passam os 21 primeiros de cada grupo e quem tiver a melhor pontuação entre os três que ficaram em 22.º lugar. Se os critérios de desempate não resolverem essa vaga extra, faz-se um sorteio entre os empatados.
+Com 305 personagens, há 21 partidas. Os grupos A, B e C têm 102, 102 e 101 personagens. Passam os 21 primeiros de cada grupo e quem tiver a melhor pontuação entre os três que ficaram em 22.º lugar. Se os critérios de desempate não resolverem essa vaga extra, faz-se um sorteio entre os empatados.
 
-Os restantes voltam a jogar em D, E e F, com 12 vagas por grupo. Os 100 semifinalistas disputam 50 lugares na Grande Final. Ganha quem somar mais pontos nas três partidas da Grande Final. O número de grupos e as vagas ajustam-se ao total de personagens.
+Os 241 restantes disputam duas partidas nos grupos D (81), E (80) e F (80). Passam 12 de cada grupo. As outras fases têm três partidas por grupo. Os 100 semifinalistas disputam 50 lugares na Grande Final. Ganha quem somar mais pontos nas três partidas da Grande Final. O número de grupos e as vagas ajustam-se ao total de personagens.
 
 Quem tem duas entradas aparece com os sufixos `_1` e `_2`. As duas personagens começam em grupos diferentes e têm classificações independentes. Podem encontrar-se a partir da repescagem.
 
